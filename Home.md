@@ -1,14 +1,14 @@
-= Projekt Ant Bots (AI Challenge Ants)  =
+#Projekt Ant Bots (AI Challenge Ants)
 
 Google veranstaltete im Herbst 2011 einen Programmierwettbewerb. In diesem Wettbewerb ging es darum, einen "Bot" (künstliche Intelligenz) zu programmieren, welcher eine Kolonie von Ameisen kontrolliert. Spieler mussten mit ihren Bots gegeneinander antreten um in einer Rangliste aufzusteigen.
 
 
-== Präsentation ==
+##Präsentation
 
 [[https://bitbucket.org/antbot/antbot/downloads/TeamprojektAntBot.pptx|Link zur Präsentation]]
 
 = Inhaltsverzeichnis =
-
+ 
 * 0. Motivation
 * 1. Ziel der Projektarbeit
 * 2. Spielbeschreibung

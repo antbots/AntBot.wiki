@@ -7,39 +7,39 @@ Google veranstaltete im Herbst 2011 einen Programmierwettbewerb. In diesem Wettb
 
 [[https://bitbucket.org/antbot/antbot/downloads/TeamprojektAntBot.pptx|Link zur Präsentation]]
 
-= Inhaltsverzeichnis =
+# Inhaltsverzeichnis
  
 * 0. Motivation
 * 1. Ziel der Projektarbeit
 * 2. Spielbeschreibung
- ** 2.1 Spielablauf
- ** 2.2 Spielregeln
- ** 2.3 Aufbau des Spielfelds
- ** 2.4 Simulationsbeschreibung
+ * 2.1 Spielablauf
+ * 2.2 Spielregeln
+ * 2.3 Aufbau des Spielfelds
+ * 2.4 Simulationsbeschreibung
 * 3. Der Bot
- ** 3.1 Funktionsweise
- ** 3.2 Representation des Spielfeldes
+ * 3.1 Funktionsweise
+ * 3.2 Representation des Spielfeldes
 * 4. Algorithmen
- ** 4.1 Erkundung
- ** 4.2 Futter sammeln
- ** 4.3 Zur Angriffslinie laufen
- ** 4.4 Hügel verteidigen
- ** 4.5 Hügel angreifen
- ** 4.6 Gruppieren von Ameisen
- ** 4.7 Kämpfen
+ * 4.1 Erkundung
+ * 4.2 Futter sammeln
+ * 4.3 Zur Angriffslinie laufen
+ * 4.4 Hügel verteidigen
+ * 4.5 Hügel angreifen
+ * 4.6 Gruppieren von Ameisen
+ * 4.7 Kämpfen
 * 5. Hilfsmittel
- ** 5.1 Erweiterter Visualizer von j-h-a
- ** 5.2 Eigener Karteneditor
- ** 5.3 Projekt einrichten
+ * 5.1 Erweiterter Visualizer von j-h-a
+ * 5.2 Eigener Karteneditor
+ * 5.3 Projekt einrichten
 * 6. Ergebnisse
- ** 6.1 Strategien und Taktiken
- ** 6.2 Performance
- ** 6.3 Verbesserungen
+ * 6.1 Strategien und Taktiken
+ * 6.2 Performance
+ * 6.3 Verbesserungen
 * 7. Teammitglieder
 
 ----
 
-== 0. Motivation ==
+## 0. Motivation
 
 Künstliche Intelligenz ist ein großes und interessantes Gebiet. Die Anwendung bei Spielen ist, durch das Zusammenführen von Strategien und Taktiken, insbesondere spannend. Die Ideen dazu umzusetzen und sich gegen andere Spieler zu messen fügen dem hinzu. Die Ants AI Challenge von Google ist eine hervorragende Gelegenheit dafür sich in das Thema künstliche Intelligenz einzuarbeiten und sich damit auseinanderzusetzen.
 
@@ -47,7 +47,7 @@ Künstliche Intelligenz ist ein großes und interessantes Gebiet. Die Anwendung 
 ----
 
 
-== 1. Ziel der Projektarbeit ==
+##  1. Ziel der Projektarbeit
 
 Das Ziel der Projektarbeit ist es einen Bot für die Ants AI Challenge in Java zu schreiben. Dieser soll Algorithmen verwenden die wir aus vergangenen Vorlesungen gelernt haben. Weitere fortgeschrittene  Algorithmen sollen gesucht werden, die bei Problemstellungen die Lösung bieten. Am Ende muss der Bot gegen andere Bots die an der AI Challenge teilgenommen haben antreten.
 
@@ -55,20 +55,20 @@ Das Ziel der Projektarbeit ist es einen Bot für die Ants AI Challenge in Java z
 ----
 
 
-== 2. Spielbeschreibung ==
+## 2. Spielbeschreibung
 Ants ist ein rundenbasiertes Mehrspieler-Strategie-Spiel, das sich auf einer Fläche von Land, mit Wasser als Hindernisse und Lebensmittel die zufällig verteilt werden, abspielt. Jeder Spieler hat einen oder mehrere Hügel, die Ameisen hervorbringen. Das Ziel für die Spieler ist es soviele feindlichen Ameisenhügel wie möglich zu suchen und zerstören, während sie gleichzeitig ihre eigene Hügel verteidigen. Die Spieler müssen auch Futter sammlen, damit sie sich vermehren können. Sind Spielerhügel zerstört können diese keine Ameisen mehr hervorbingen.
 
 |{{https://bitbucket.org/antbot/antbot/downloads/ants.png|ants}}|
 |   ''Beispiel für den Aufbau einer Karte''      |
 
-=== 2.1 Spielablauf ===
+### 2.1 Spielablauf
 Jeder Spieler startet mit einem oder mehreren Hügeln auf einer Karte. Über diese Karte ist zufällig [wiki:Antbot#Futter Futter] verteilt. Zu beginn besitzt jeder Spieler eine Ameise. Die Aufgabe jedes Spielers besteht darin in jedem Zug für jede eigene Ameise anzugeben, in welche Richtung sich die Ameise bewegen soll. Kommt eine Ameise an einem Futter vorbei, wird dies eingesammelt und der Spieler bekommt eine weitere Ameise, die am Ameisenhügel startet.
 Treffen feindliche Ameisen aufeinander, werden sie automatisch in einen Kampf verwickelt. Es gibt verschiedene Kampfsituationen, die sich unterschiedliche auflösen.
 
 Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und alle anderen Ameisenteams auszulöschen. Ist einer der Siegbedingungen erfüllt, ist das Spiel zu Ende.
 
-=== 2.2 Spielregeln ===
-==== 2.2.1 Ameise ====
+###  2.2 Spielregeln 
+#### 2.2.1 Ameise
 {{https://bitbucket.org/antbot/antbot/downloads/Ameise.jpg}}
 
 * kann sich nach Norden, Osten, Süden, Westen bewegen oder stehen bleiben.

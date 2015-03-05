@@ -78,7 +78,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 * können Futter einsammeln.
 
 
-==== 2.2.2 Futter ====
+#### 2.2.2 Futter 
 {{https://bitbucket.org/antbot/antbot/downloads/Essen.jpg}}
 
 * besitzt einen Sammelradius. Befindet sich eine Ameise in diesem Radius wird es von der Ameise aufgesammelt.
@@ -87,7 +87,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 * verschwindet nachdem es eingesammelt wurde.
 * Futter wird von der Simulation über die Zeit hinweg zufällig auf der Karte verteilt.
 
-==== 2.2.3 Hügel ====
+#### 2.2.3 Hügel 
 {{https://bitbucket.org/antbot/antbot/downloads/Ameisenhuegel.jpg}}
 
 * jeder Spieler besitzt, je nach Karte, einen oder mehrere Ameisenhügel.
@@ -96,26 +96,26 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 * befindet sich eine eigene Ameise auf dem eigenen Ameisenhügel und bewegt sich diese nicht weg von ihm, blockiert sie den Ausgang des Ameisenhügels und es können solange keine Ameisen herauskommen bis die Ameise vom Hügel herunter geht.
 * befindet sich eine feindliche Ameise auf einem eigenen Ameisenhügel wird dieser zerstört.
 
-==== 2.2.4 Wasser ====
+#### 2.2.4 Wasser
 {{https://bitbucket.org/antbot/antbot/downloads/Wasser.jpg}}
 
 * Wasser ist ein Element, auf dem man sich nicht bewegen kann.
 * wird trotzdem versucht sich auf einem Wasserfeld zu bewegen, wird dieser Zug ignoriert und die Ameise bleibt für diesen Zug auf ihrem momentanen Feld stehen.
 
-==== 2.2.5 Angriff ====
+#### 2.2.5 Angriff 
 * Befinden sich Ameisen aus verschiedenen Teams in dem Angriffsradius voneinander, töten sie sich gegenseitig (manchmal).
 * wenn man in der Umgebung mehr Ameisen hat als der andere Spieler, sterben die eigenen Ameisen nicht (für gewöhnlich).
 * die Kampfauflösung ist lokal deterministisch. Das bedeutet das für die Auflösung nur die Ameisen in der Nähe relevant sind.
 * für eine genaue Erklärung der Kampfauflösung, bitte die Wiki-Seite für den [[Angriff]] lesen.
 
-==== 2.3.6 Spielende ====
+#### 2.3.6 Spielende 
 Das Spiel ist zu Ende wenn einer der folgenden Bedingungen erfüllt ist:
 * Rundenlimit errreicht - der Spieler mit den meisten Ameisen gewinnt
 * ein Spieler hat alle anderen Ameisenteams getötet - der Spieler der übrig bleibt gewinnt 
 * der Bot stürzt ab - das Spiel ist für den abgestüzten Bot verloren, für die andren Bots läuft es jedoch weiter
 * Rundenlimitzeit ist überschritten - das Spiel ist für den Bot, der für die Runde zu viel Zeit braucht, verloren, für die andren Bots läuft es jedoch weiter
 
-=== 2.3 Aufbau des Spielfeldes ===
+### 2.3 Aufbau des Spielfeldes
 
 Die Karte ist ein Gitter aus Quadraten, das sich an den Kanten umbricht. Das bedeutet: Läuft man über den oberen Rand der Karte hinaus erscheint man am unteren Rand wieder. Läuft man an einem seitlichen Rand hinaus, erscheint man wieder auf der anderen Seite. Jedes Quadrant besteht aus Wasser oder Land. Auf Land können sich Ameisen, Hügel oder Futter befinden.
 
@@ -131,7 +131,7 @@ Die Karten sind in einem .map Format abgespeichert. Diese bestehen aus ASCII cod
 |.   = land\\%   = water\\*   = food\\!   = dead ant or ants\\?   = unseen territory\\a-j = ant\\A-J = ant on its own hill\\0-9 = hill|
 
 
-=== 2.4 Simulationsbeschreibung ===
+### 2.4 Simulationsbeschreibung
 Die Simulation ist ein in Phyton geschriebenes Programm welches In-und Ouput von allen beteiligten Bots behandelt und den Ablauf des Spiels realisiert. Die Kommunikation zwischen Simulation und Bot geschieht in beide Richtungen über String ausgaben.
 
 
@@ -149,10 +149,10 @@ Die Realiserung einer Runde ( Turn ), welche Phasen in dieser durchlaufen werden
 ----
 
 
-== 3. Der Bot ==
+##  3. Der Bot 
 Der Bot ist ein in Java geschriebenes Programm. Er kontrolliert alle Ameisen unseres Teams gleichzeitig und kennt somit auch alles was sich in deren Sichtradien befindet. Der Bot wird von der Simulation ausgeführt. Damit dies funktioniert werden alle Java Klassen in eine Jar-Datei gepackt und der Simulation beim Start übergeben.
 
-=== 3.1 Funktionsweise ===
+###  3.1 Funktionsweise
 Der Bot ist wie ein Agentensystem aufgebaut. Die Ameisen sind in diesem System die Agenten, die Zustände haben. Je nach Situation des Spielfelds verändern die Ameisen ihre Zustände und damit ihr Verhalten. Eine globale Kontrollinstanz organisiert am Anfang einer Runde das Spielfeld, indem Datenstrukturen mit Informationen über Futter, gegnerische Ameisen, etc. angelegt werden. Die Logik der Ameisen und deren Bewegungsausführung wird nach der Kontrollinstanz ausgeführt. Die Logik greift dabei auf Informationen auf die angelegten Datenstrukturen zu, um das Verhalten der Ameisen zu entscheiden und den Verarbeitungsablauf der Zustände zu beeinflussen.
 
 Die Agenten besitzen die folgende Eigenschaften eines Software-Agents:
@@ -188,7 +188,7 @@ Die Zustände der Ameisen werden mit dem [[StatePattern]] realisiert. Insgesammt
 * Verteidigen Verteidigen
 * Gegnerischer Hügel angreifen
 
-=== 3.2 Representation des Spielfelds===
+### 3.2 Representation des Spielfelds
 Das Spielfeld wird als 2D-Array repräsentiert, wobei jedes Element (x,y) des Arrays ein Objekt ist in dem die Eigenschaften, des Kartenquadranten (x,y) aus der Simulation, erhalten sind. Der Bot aktualisiert bei jeder neuen Runde jede Position (x,y) in dem Array die von der Simulation übergeben werden. Die alten Positionen bleiben erhalten.
 
 Zu Beginn sind alle Felder Unbekannt.
@@ -197,9 +197,9 @@ Zu Beginn sind alle Felder Unbekannt.
 ----
 
 
-== 4. Algorithmen ==
+## 4. Algorithmen 
 
-=== 4.1 Erkundung ===
+### 4.1 Erkundung 
 
 Ein teilgebiet der Künstlichen Intelligenz beschäftigt sich mit dem erkunden unbekannter Gebiete und dem Karten erstellen.
 
@@ -303,7 +303,7 @@ Als Textausgabe würde die Exploration wie folgt aussehen, wobei die durchgezoge
 |      //Karte im späten Spiel//      |
 
         
-=== 4.2 Futter sammeln ===
+###  4.2 Futter sammeln
 
 Das Einsammel des Futters ist neben dem Kampf mit anderen Ameisen das wichtigste Spielgeschehen. Durch das Einsammeln eines Futters wird die eigene Ameisenpopulation erhöht. Ein eingesammeltes Futter entspricht hierbei einer neu erscheinenden Ameise auf einem eigenen Ameisenhügel. Zu beginn jeder Spielrunde wird der Food-Manager hierfür aufgerufen. Dieser besitzt die Aufgabe, das Futter so einsammeln zu lassen, dass es immer von Ameisen eingesammelt wird, die den kürzesten Weg zu diesem Futter haben.
 Hierfür wird für jede Ameise ermittelt welches Futter sich in ihrem Sichtradius befindet. Zu den im Sichtradius gefundenen Futtern wird mittels 
@@ -367,7 +367,7 @@ Es wird eine Ameise gefunden, die eine größere Distanz zu dem Futter hat als e
 Ein weiterer Nachteil der [[Breitensuche]] ist, das sie eine „schlechte“ Laufzeit hat. Zusätzlich durchläuft die [[Breitensuche]], die Karte "ungeiengnet". Da die Karte ein Manhattan Graph ist, besucht die [[Breitensuche]] die Knoten (Kacheln) Rautenförmig, dies entspricht nicht dem Sichtradius einer Ameise. Um dies zu vermeiden müsste aus dem Sichtfeld ein eigener Graph extrahiert werden um auf diesem die [[Breitensuche]] anzuwenden. Das extrahieren und aufbauen dieses Graphen ist zu Laufzeitintensiv und wird daher auch nicht weiter als Lösungsweg verfolgt.
 
 
-=== 4.3 Zu Angriffslinie laufen ===
+### 4.3 Zu Angriffslinie laufen 
 
 Mit Angriffslinie ist hier eine Linie mit Abstand X um die gegnerischen Ameisen herum gemeint, zu der die eigenen Ameisen laufen sollen. Um somit die eigene Ameisen in die Richtung zu bewegen, in der sich die gegnerischen Ameisen befinden. Hierbei muss speziell auf die Spielsituation mit mehreren eigenen Hügeln geachtet werden. Sollte es mehrere eigene Hügel geben, darf folgendes Szenario nicht eintritt.
 
@@ -482,7 +482,7 @@ merge(areas){
 
 }}}
 
-=== 4.4 Hügel verteidigen ===
+### 4.4 Hügel verteidigen
 
 Sehr wichtig für den Spielverlauf ist das Verteidigen des eigenen Ameisenhügels, da wenn alle eigenen Ameisenhügel vernichtet worden sind ist das Spiel für einen zu Ende und man hat Verloren. Eine Art Verteidigung mit Ameisen zum eigenen Hügel zurückrufen war eine lange Diskussion. Wir haben uns für eine Simple Art entschieden. Es wird je nach Anzahl der eigenen Ameisen, Ameisen zur Verteidigung abgestellt. Diese dienen dazu, damit gegnerische Ameisen nicht einfach auf den eigenen Hügel laufen und ihn somit zerstören.
 Eine Verteidigungsstrategie mit dem Zurückrufen von eigenen Ameisen zur Unterstützung macht in diesem Fall keinen Sinn, da dann das kontrollieren der Karte teilweiße aufgegeben werden muss und somit ein großer Nachteil für einen selbst entsteht. Da somit selbst somit weniger Futter gesammelt wird und das kontrollierte Gebiet unter gegnerische Kontrolle fällt und sie somit mehr Futter sammeln würden und somit eine größere Ameisenpopulation besitzten.
@@ -519,7 +519,7 @@ foreach(hill of myHills) {
 }}}
 
 
-=== 4.5 Hügel angreifen === #HügelAngreifen
+### 4.5 Hügel angreifen 
 
 Das Hügel angreifen ist ein wichtiger Teil, der zum Gewinnen des Spieles führt. Hierfür werden die [[Breitensuche]], der [[Astern]] sowie die [[Manhattan-Distanz]] verwendet.
 Um einen Hügel "anzugreifen" muss sich eine eigene Ameise auf dem gegnerischen Ameisenhügel befinden. Um eine eigene Ameiese auszuwählen, die sich auf den gegnerischen Ameisenhügel bewegen soll werden folgende Schritte durchlaufen.
@@ -563,7 +563,7 @@ foreach( enemyHill of enemyHills) {
 
 
 
-=== 4.6 Gruppieren von Ameisen ===
+### 4.6 Gruppieren von Ameisen
 
 Um einen Kampf zu gewinnen ist es sinnvoll in einer Gruppe von eigenen Ameisen gegen gegnerische Ameisen zu kämpfen. Der Kampf an sich wird mittels [[AlphaBeta]] ausgerichtet. Diesem werden eine oder mehrere eigene Ameisen sowie eine oder mehrere gegnerische Ameisen übergeben. Das Bilden dieser Gruppen wird wie folgt realisiert.
 Diejenigen eigenen Ameisen, die eine gegnerische Ameise im Angriffsradius + 2 ( mit der grünen Linie markiert ) haben werden als „gefährdet“ markiert und abgespeichert, welche gegnerischen Ameisen sich im jeweiligen Radius befinden.
@@ -630,7 +630,7 @@ helpAnts(){
 
 
 
-=== 4.7 Kämpfen ===
+### 4.7 Kämpfen 
 
 Das Ziel des Spiels ist es die gegnerischen Ameisenteams zu eliminieren. Der beste Weg das zu erzielen ist es bei Kämpfen keine Verluste zu erleiden. Daher ist ein Algorithmus notwendig der den besten nächsten Zug berechnet, um möglichst viele eigene Ameisen am Leben zu erhalten. Da die Positionen der Ameisen und deren Angriffsradien eine Rolle spielen und nicht nur einfach die Mehrheit der Ameisen in einer Umgebung den Kampf bestimmt, muss dies ein Algorithmus wie z.B. der minMax Algorithmus sein. Der minMax Algorithmus der in der [[AlphaBeta]] Variante sehr performant ist, ist jedoch nur auf zwei Spieler ausgelegt. Daher wurde der [[Max^n]] Algorithmus der für Mehrspieler konzipiert wurde implementiert und getestet.
 Die Laufzeit des [[Max^n]] Algorithmus ist jedoch um einiges schlechter als der [[AlphaBeta]] Algorithmus und die Kämpfe finden hauptsächlich zwischen zwei Teams statt. Aus diesen Gründen lohnt sich die Verwendung des [[Max^n]] nicht. In unserem finalen Bot haben wir den [[AlphaBeta]] Algorithmus verwendet.
@@ -639,9 +639,9 @@ Die Funktionsweise des [[Max^n]] Algorithmus kann auf dieser Wiki-Seite und die 
 
 ----
 
-== 5. Hilfsmittel ==
+## 5. Hilfsmittel 
 
-=== 5.1 Erweiterter Visualizer von j-h-a===
+### 5.1 Erweiterter Visualizer von j-h-a
 
 Der Visualizer  von j-h-a ist ein Branch von dem Ant-Simulationprogramm. In diesem wurde der Visualizer, der das Spiel beim Durchführen der Runden anzeigt, modifiziert. Der Visualizer ist in Javascript geschrieben und kann daher auch im Webbrowser angezeigt werden.
 
@@ -662,7 +662,7 @@ Der Visualizer ist nützlich um die Algorithmen graphisch darzustellen und hilft
 
 [[ https://github.com/j-h-a/aichallenge Github|link]]
 
-=== 5.2 Eigener Karteneditor ===
+### 5.2 Eigener Karteneditor 
 
 Der Karteneditor ist ein selbst in C# geschriebenes Programm. Mit ihm können Karten in jeder Größe für die Ant-Simulation erstellt werden. Ausführbar ist er über eine .exe und bietet alle in der Ant-Simulation möglichen Spielobjekte zum platzieren an. Außerdem können Karten geladen und gespeichert werden.
 
@@ -681,14 +681,14 @@ Der Karteneditor ist besonders praktisch um Testkarten für den Erkundungsalgori
 
 
 
-=== 5.3 Projekt einrichten ===
+### 5.3 Projekt einrichten
 
 [[ProjektEinrichtung|So wird das Projekt eingerichtet]]
 
 
 ----
 
-== 6. Ergebnisse ==
+## 6. Ergebnisse
 
 Bei dem Testen unseres Bots gegen andere Spieler hatten wir Schwierigkeiten. Wir wussten das der Contest 2011 statt fand und damit die Möglichkeit gegen andere Bots in der Rangliste zu spielen nicht mehr vorhanden ist. Wir wussten auch das in dem Forum einige Bots hochgeladen wurden. An dem Kontest haben ca. 8000 Bots teilgenommen.
 
@@ -696,7 +696,7 @@ Bei dem Testen unseres Bots gegen andere Spieler hatten wir Schwierigkeiten. Wir
 
 Getestet haben wir unseren Bot auf zwei unterschiedlichen Karten, eine Weitläufige Karte und auf einer kleinen verwinkelten Karte. Es wurden immer 20 Spiele pro Karte simuliert, d.h unser Bot trat je Karte 20 mal gegen die in der Tabelle genannten Bots an.
 
-=== Vor der Änderung ===
+###  Vor der Änderung 
 
 
 1. Weitläufige Karte:
@@ -744,7 +744,7 @@ Somit befindet sich unser Bot zwischen Rang 106 und 297, da sich das Gewinn / Ve
 Wie auch zu erkennen ist, ist unser Bot auf der weitläufigen Karte effektiver als auf der kleinen verwinkelten Karte. Dies liegt an der Verteidigungsstrategie, da sich bei der kleinen Karte die Ameisenhügel näher beieinander befinden und somit schon in frühen Runden, in denen wir noch keine Verteidigung abstellen, der eigene Ameisenhügel zerstört wurde. Und in Kampfsituationen der gegnerische Bot öffters besser reagiert, als unser eigener Bot.
 
 
-=== Nach der Änderung ===
+### Nach der Änderung 
 Nach der Präsentation haben wir gemerkt das ein Parameter unter 4.6 Gruppieren von Ameisen nicht richtig ist. Hier war eingestellt, das bei der Gruppierung von Ameisen, dass wenn eine Ameise von uns als "gefährdet" markiert wird, alle gegnerischen Ameisen im Angriffsradius + 3 beachtet werden. Dies ist schlecht, da wir somit gegnerische Ameisen (die gar nicht für uns relevant sind ) für das ermitteln der nächsten Züge durch den [[AlphaBeta]] beachten, da die Ameisen die sich zwischen Angriffsradius + 1 > und <= Angriffsradius + 3 für eine Kampfsituation nicht relevant sind. Deswegen haben wir den Wert in Angriffsradius + 1 geändert. Durch diese Änderung ist unser Bot schon einiges stärker geworden, was in der folgenden Tabelle zu sehen ist:
 
 1. Weitläufige Karte:
@@ -776,19 +776,19 @@ Nach der Präsentation haben wir gemerkt das ein Parameter unter 4.6 Gruppieren 
 Somit sieht man das diese kleine änderung schon eine große Auswirkung hat und sich unser Bot schon auf Rang 80 - 106 verbessert hat.
 
 
-=== 6.1 Strategien und Taktiken ===
+### 6.1 Strategien und Taktiken
 
 Unsere Strategie war es so schnell wie mögliche viele Ameisen zu produzieren und später mit Masse anzugreifen. Diese Strategie stellt sich als eine der besten Strategien dar, weshalb auch andere Bots nach dieser Strategie ihr Spiel aufbauen. In der Umsetzung klappt dies auch gut.
 
 Die allgemeine Bewegung der Ameisen könnte jedoch noch verbessert werden. Zum Beispiel fliehen unsere Ameisen bei verwinkelten Karten ungeplant in Ecken aus denen sie nicht mehr fliehen können und sterben dabei. Die Bildung der Angriffslinie ist auch nicht perfekt. Denn es kann sein das eine einzelne gegnerische Ameisen inmitten unseres Gebiets hinein schleicht, wird diese Ameise entdeckt ensteht dort eine Angriffslinie, obwohl dort nicht die wichtige Front ist.
 
-=== 6.2 Performance ===
+### 6.2 Performance
 
 Der Bot ist, anders als der Bot von [|https://github.com/xathis/AI-Challenge-2011-bot/blob/master/Strategy.java|Xathis]], durch die Verwendung von Zuständen übersichtlich geschrieben und lässt sich dadurch mit weiteren Zuständen leicht erweitern. Mit einer Konfigurationsdatei kann der Bot zudem durch das verändern der Parameter der Algorithmen angepasst werden.
 
 Die Laufzeit ist jedoch durch den [[AlphaBeta]] Algorithmus bei vielen stattfindenden Kämpfen nicht gut. Ohne den [[AlphaBeta]] Algorithmus kann das offizielle Turnlimit von 500 ms eingehalten werden. Das Turnlimit ist für unsere Spiele jedoch nicht wichtig, da wir an dem Contest nicht aktiv teilnehmen. Deshalb haben wir das Turnlimit erhöht, damit wir den [[AlphaBeta]] Algorithmus nicht durch die Anzahl der beteiligten Ameisen pro Team kürzen müssen. Die Gruppen, die dem [[AlphaBeta]] übergeben werden ( eigene Ameisen Gruppe und die dazugehörige gegnerische Ameisengruppe ) werden auf je 3 Ameisen pro Gruppe begrenzt.
 
-=== 6.3 Verbesserungen ===
+### 6.3 Verbesserungen
 
 Zusätzlich zu dem in Punkt 6.2 Performance beschriebenen Problemes können noch folgende Dinge verbessert werden.  Wenn Ameisen durch den [[AlphaBeta]] Algorithmus zurückweichen, kommt es oft vor das die eigenen Ameisen in Eckhen laufen, aus denen sie nicht mehr herraus kommen und so nicht weiter flüchten können und dadurch dann durch geggnerische Ameisen getötet werden. Dies kann damit behoben werden wenn den Kacheln, auf die sich die Ameisen zubewegen eine gewichtung bekommen. Die Gewichtung währe hoch wenn die Kachel zu offenem Land führt oder gering wenn die Kachel in eine Ecke oder Sackgasse führt.
 

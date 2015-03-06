@@ -15,10 +15,10 @@ Die Simulationsbeschreibung erklären den Ablauf der Ant-Challenge SImulation.
 ###1.1 Turns
 Das Spiel besteht aus mehreren Runden (engl. Turns). Eine Runde besteht aus folgenden Schritten:\\
 
-1. Senden der Spielinforamtionen (Kartenquadrate) an alle Spieler. D.h. jede KI bekommt die Sichtfelder der eigenen Ameisen übermittelt.\\
-2. Der Server empfängt alle Spielzüge, die alle Spieler (KI) getätigt haben.\\
-3. Der Server führt mit Hilfe der Empfangenen Spielzüge der Spieler die in Punkt Phasen beschriebenen Punkte aus.\\
-4. Überprüfen der Bedingungen, die zum Ende des Spieles führen.\\
+1. Senden der Spielinforamtionen (Kartenquadrate) an alle Spieler. D.h. jede KI bekommt die Sichtfelder der eigenen Ameisen übermittelt.\
+2. Der Server empfängt alle Spielzüge, die alle Spieler (KI) getätigt haben.\
+3. Der Server führt mit Hilfe der Empfangenen Spielzüge der Spieler die in Punkt Phasen beschriebenen Punkte aus.\
+4. Überprüfen der Bedingungen, die zum Ende des Spieles führen.\
 
 ###1.2 Phases
 Phasen (engl. phases):\\

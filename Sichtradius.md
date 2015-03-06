@@ -1,4 +1,4 @@
-=== Sichtradius ===
+#Sichtradius
 
 Der Sichtradius wird in mehreren Schritten ermittelt.
 

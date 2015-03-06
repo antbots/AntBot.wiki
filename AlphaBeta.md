@@ -1,6 +1,6 @@
 # AlphaBeta  
 
-Der AlphaBeta Algorithmus ist eine Variante des Min-Max Algorithmus. Er wird dazu verwenden den besten Spielzug zu finden und besitzt gegenüber dem Min-Max Algorithmus eine Mechanik, um den Suchbaum zu kürzen.
+Der [[AlphaBeta]] Algorithmus ist eine Variante des Min-Max Algorithmus. Er wird dazu verwenden den besten Spielzug zu finden und besitzt gegenüber dem Min-Max Algorithmus eine Mechanik, um den Suchbaum zu kürzen.
 
 
 ## Inhaltsverzeichnis  
@@ -143,7 +143,7 @@ Für den nächsten Zug wird der AlphaBeta Algorithmus mit zwei Halbzügen (Jeder
 |Bewertungen|270           |403           |652           |705           |
 |in %       |1,72          |2,57          |4,17          |4,51          |
 
-Es ist zu sehen das der AlphaBeta Algorithmus deutlich weniger Bewertungen durchführt. Es ist auch zu sehen das die Anzahl der Bewertungen mit den Testkarten zunimmt, obwohl die Situation die gleiche ist. Die Veränderung kommt dadurch zustande, weil bei der Erstellung des Baums die Bewegungen mit der Reihenfolge Norden, Osten, Süden, Westen und stehen bleiben ausgeführt werden. Auf der ersten Testkarte ist der beste Zug nach Norden zu fliehen. Da die Bewegungen nach Norden zuerst ausgeführt werden, wird der optimale Zug schneller gefunden, da der Baum von links nach rechts aufgebaut wird. Die restlichen Teilbäume können darauffolgend gekürzt werden. Aus diesem Grund entsteht die Erhöhung der Bewertungen mit den unterschiedlichen Ausrichtungen der Ameisen bei der gleichen Situation. An diesem Beispiel erkennt man daher auch, das eine Sortierung der Züge einen Laufzeitvorteil mit sich bringen würde.  
+Es ist zu sehen das der [[AlphaBeta]] Algorithmus deutlich weniger Bewertungen durchführt. Es ist auch zu sehen das die Anzahl der Bewertungen mit den Testkarten zunimmt, obwohl die Situation die gleiche ist. Die Veränderung kommt dadurch zustande, weil bei der Erstellung des Baums die Bewegungen mit der Reihenfolge Norden, Osten, Süden, Westen und stehen bleiben ausgeführt werden. Auf der ersten Testkarte ist der beste Zug nach Norden zu fliehen. Da die Bewegungen nach Norden zuerst ausgeführt werden, wird der optimale Zug schneller gefunden, da der Baum von links nach rechts aufgebaut wird. Die restlichen Teilbäume können darauffolgend gekürzt werden. Aus diesem Grund entsteht die Erhöhung der Bewertungen mit den unterschiedlichen Ausrichtungen der Ameisen bei der gleichen Situation. An diesem Beispiel erkennt man daher auch, das eine Sortierung der Züge einen Laufzeitvorteil mit sich bringen würde.  
 
 ### 2.6 Laufzeit  
 Die Laufzeiten sind: 

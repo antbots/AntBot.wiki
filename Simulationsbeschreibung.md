@@ -36,7 +36,7 @@ Die Reihenfolge dieser Phase kann in manchen Situationen wichtig sein. So stirbt
 ##2. Bot Input  
 
 Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter als String an jede KI.
----
+
 "loadtime" ----- In Millisekunden. Ist die Zeit, die ein Bot bekommt sich "vorzubereiten" nachdem das "ready" Signal gekommen ist.  
 "turntime" ----- In Millisekunden. Ist die Zeit, die eine KI für eine Turn hat.  
 "rows" -------- Anzahl der Zeilen die eine Karte besitzt.  
@@ -46,9 +46,9 @@ Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter al
 "attackradius2" - Kampfradius in Quadraten.  
 "spawnradius2" - food gathering radius squared (name is an unfortunate historical artifact)  
 "player_seed"  - seed for random number generator, useful for reproducing games  
----
+
 Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:  
----
+
 turn 0  
 loadtime 3000  turntime 1000  
 rows 20  
@@ -59,7 +59,7 @@ attackradius2 5
 spawnradius2 1  
 player_seed 42  
 ready
----  
+
 
 Weitere Informationen zu der Übertragung der Daten von Simulation zu Bot:
 * jede weitere Runde übergibt die Simulation die aktuelle turn (Rundennummer).
@@ -79,9 +79,9 @@ w x y - steht für Wasser (water) an den Koordinaten x y.
 a x y z - steht für Ameise (ant) an den Koordinaten x y, des Spielers z.  
 h x y z - steht für Ameisenhügel (hill) an den Koordinaten x y, des Spielers z.  
 d x y z - steht für eine tote Ameise (dead) an den Koordinaten x y, des Spielers z.
----
+
 Ein Beispiel:  
----
+
 
 turn 1  
 f 6 5  

@@ -125,6 +125,8 @@ Die Menge der Quadrate die nicht im Sichtfeld von den eigenen Ameisen befinden w
 
 Die Karten sind in einem .map Format abgespeichert. Diese bestehen aus ASCII codierten Zeichen für das Spieldfeld, sowie Informationen über die Spieleranzahl, Reihengröße und Spaltengröße.
 
+|Karte    |
+|---------|
 |rows 5   |
 |cols 5   |
 |players 2|

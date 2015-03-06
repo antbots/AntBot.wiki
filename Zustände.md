@@ -2,7 +2,7 @@
 
 Auf dieser Wikiseite werden die Verarbeitungsabläufe und die Übergänge der Zustände der Ameisen beschrieben. Das Zustandsdiagramm stellt die Übergänge graphisch dar:
 
-{{https://bitbucket.org/antbot/antbot/downloads/zustandsdiagramm.png}}
+![Zustandsdiagramm](https://github.com/antbots/AntBot/blob/master/pics/zustandsdiagramm.png)
 
 Die möglichen Zustandsübergänge stehen jeweils unter "Zustandwechsel" des jeweiligen Zustands. Die Bedienungen zu den jeweiligen Zuständen sind immer gleich. Außerdem haben die Zustände Prioritäten. Daher sind die Zustandsübergänge der Reihenfolge geordnet, mit der höchsten Priorität am Anfang. Aus den Prioritäten ergibt sich, das die niedrigeren aufgelisteten Bedingungen die höheren Bedingungen nicht erfüllen dürfen. Bei dem initialen Zustand ist dazu ein Beispiel. Alle anderen ergeben sich aus den Bedingungen und der aufgelisteten Reihenfolge.
 

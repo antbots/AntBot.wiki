@@ -34,6 +34,7 @@ Die Reihenfolge dieser Phase kann in manchen Situationen wichtig sein. So stirbt
 
 
 ##2. Bot Input  
+
 Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter als String an jede KI.
 ---
 "loadtime" ----- In Millisekunden. Ist die Zeit, die ein Bot bekommt sich "vorzubereiten" nachdem das "ready" Signal gekommen ist.  
@@ -43,8 +44,8 @@ Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter al
 "turns" -------- Maximale Anzahl von Runden (truns) eines Spieles.  
 "viewradius2" -- Sichtradius einer Ameise in Quadraten.  
 "attackradius2" - Kampfradius in Quadraten.  
-"spawnradius2" - # food gathering radius squared (name is an unfortunate historical artifact)  
-"player_seed"  -- # seed for random number generator, useful for reproducing games  
+"spawnradius2" - food gathering radius squared (name is an unfortunate historical artifact)  
+"player_seed"  - seed for random number generator, useful for reproducing games  
 ---
 Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:  
 ---

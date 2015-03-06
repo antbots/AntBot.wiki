@@ -814,7 +814,7 @@ Ein Weiters Problem ist es, wenn sich eine eigene Ameisenmenge mit hoher Dichte 
 
 ----
 
-== 7. Teammitglieder ==
+## 7. Teammitglieder  
 * Benjamin Frank befrank@htwg-konstanz.de
 * Dominik Riemelmoser doriemel@htwg-konstanz.de
 * Felix Riehm feriehm@htwg-konstanz.de

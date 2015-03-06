@@ -6,10 +6,7 @@ Die Simulationsbeschreibung erklären den Ablauf der Ant-Challenge SImulation.
 * 1. Grundlagen
 * 2. Bot Input
 * 3. Bot Output
-
-
-----
-
+  
 
 ##1. Grundlagen
 ###1.1 Turns
@@ -49,7 +46,7 @@ Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter al
 "player_seed"  - seed for random number generator, useful for reproducing games  
   
 
-Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:  
+####Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:  
 
 turn 0  
 loadtime 3000  turntime 1000  
@@ -84,7 +81,7 @@ h x y z - steht für Ameisenhügel (hill) an den Koordinaten x y, des Spielers z
 d x y z - steht für eine tote Ameise (dead) an den Koordinaten x y, des Spielers z.
   
 
-Ein Beispiel:  
+####Ein Beispiel:  
 
 turn 1  
 f 6 5  
@@ -102,7 +99,7 @@ Die KI übermittelt ihre Spielzüge an die Simulation mittels folgendem String.
 o x y direction - o steht für order (Befehl),x und y für die Koordinaten der Ameise und direction für die Richtung wohin die Ameise bewegt werden soll (North, East, South, West).  
   
 
-Ein Beispiel:  
+####Ein Beispiel:  
 
 go  
 o 10 8 N  

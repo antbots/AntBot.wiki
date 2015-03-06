@@ -135,12 +135,13 @@ Die Karten sind in einem .map Format abgespeichert. Diese bestehen aus ASCII cod
 |m .....  |
 |m .1.b.  |
 |m.....   |
-
 Beispielkarte
+
 
 ![Beispielkarte](https://github.com/antbots/AntBot/blob/master/pics/BeispielASCIIToPicture.jpg)
 
 Karte die von zuschauern gesehen wird
+
 
 
 |Legende                  |
@@ -348,9 +349,10 @@ Als Beispiel dient folgende Tabelle:
 
 
 |Ameise/Futter| X | Y | Z |
-| A | 3 | 5 | - |
-| B | 8 | 6 | - |
-| C | - | - | 2 |
+|-------------|---|---|---|
+| A           | 3 | 5 | - |
+| B           | 8 | 6 | - |
+| C           | - | - | 2 |
 
 Für das Futter "X" wird Ameise "A" ausgewählt, weil sie die kürzeste Distanz zu diesem Futter hat.
 
@@ -720,14 +722,15 @@ Es wurden folgende Ergebnise erzieht:
 
 
 | Platzierung | Gewonnen | Verloren | Spiele gesamt |
-| 1 | 0 | 20 | 20 |
-| 80  | 0 | 20 | 20 |
-| 106 | 2 | 18 | 20 |
-| 297 | 13 | 7 | 20 | 
-| 567 | 20 | 0 | 20 |
-| 600 | 20 | 0 | 20 |
-| 750 | 20 | 0 | 20 |
-| 850 | 20 | 0 | 20 |
+|:-----------:|:--------:|:--------:|:-------------:|
+| 1           | 0        | 20       | 20            |
+| 80          | 0        | 20       | 20            |
+| 106         | 2        | 18       | 20            |
+| 297         | 13       | 7        | 20            | 
+| 567         | 20       | 0        | 20            |
+| 600         | 20       | 0        | 20            |
+| 750         | 20       | 0        | 20            |
+| 850         | 20       | 0        | 20            |
 
 
 
@@ -742,14 +745,15 @@ Es wurden folgende Ergebnise erzieht:
 
 
 | Platzierung | Gewonnen | Verloren | Spiele gesamt |
-| 1 | 0 | 20 | 20 |
-| 80  | 0 | 20 | 20 |
-| 106 | 1 | 19 | 20 |
-| 297 | 8 | 12 | 20 | 
-| 567 | 20 | 0 | 20 |
-| 600 | 20 | 0 | 20 |
-| 750 | 20 | 0 | 20 |
-| 850 | 20 | 0 | 20 |
+|:-----------:|:--------:|:--------:|:-------------:|
+| 1           | 0        | 20       | 20            |
+| 80          | 0        | 20       | 20            |
+| 106         | 1        | 19       | 20            |
+| 297         | 8        | 12       | 20            | 
+| 567         | 20       | 0        | 20            |
+| 600         | 20       | 0        | 20            |
+| 750         | 20       | 0        | 20            |
+| 850         | 20       | 0        | 20            |
 
 
 Somit befindet sich unser Bot zwischen Rang 106 und 297, da sich das Gewinn / Verlust Verhältnis der Kämpfe zwischen diesen Rängen ausgleicht, bzw. sehr ähnlich ist.
@@ -762,14 +766,15 @@ Nach der Präsentation haben wir gemerkt das ein Parameter unter 4.6 Gruppieren 
 1. Weitläufige Karte:
 
 | Platzierung | Gewonnen | Verloren | Spiele gesamt |
-| 1 | 0 | 20 | 20 |
-| 80  | 12 | 8 | 20 |
-| 106 | 11 | 9 | 20 |
-| 297 | 13 | 7 | 20 | 
-| 567 | 20 | 0 | 20 |
-| 600 | 20 | 0 | 20 |
-| 750 | 20 | 0 | 20 |
-| 850 | 20 | 0 | 20 |
+|:-----------:|:--------:|:--------:|:-------------:|
+| 1           | 0        | 20       | 20            |
+| 80          | 12       | 8        | 20            |
+| 106         | 11       | 9        | 20            |
+| 297         | 13       | 7        | 20            | 
+| 567         | 20       | 0        | 20            |
+| 600         | 20       | 0        | 20            |
+| 750         | 20       | 0        | 20            |
+| 850         | 20       | 0        | 20            |
 
 
 2. Kleine verwinkelte Karte:

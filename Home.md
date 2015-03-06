@@ -59,8 +59,8 @@ Das Ziel der Projektarbeit ist es einen Bot für die Ants AI Challenge in Java z
 Ants ist ein rundenbasiertes Mehrspieler-Strategie-Spiel, das sich auf einer Fläche von Land, mit Wasser als Hindernisse und Lebensmittel die zufällig verteilt werden, abspielt. Jeder Spieler hat einen oder mehrere Hügel, die Ameisen hervorbringen. Das Ziel für die Spieler ist es soviele feindlichen Ameisenhügel wie möglich zu suchen und zerstören, während sie gleichzeitig ihre eigene Hügel verteidigen. Die Spieler müssen auch Futter sammlen, damit sie sich vermehren können. Sind Spielerhügel zerstört können diese keine Ameisen mehr hervorbingen.
 
 
-|![](https://github.com/antbots/AntBot/blob/master/pics/ants.png)|
-|Beispiel für den Aufbau einer Karte|
+![](https://github.com/antbots/AntBot/blob/master/pics/ants.png)
+Beispiel für den Aufbau einer Karte
 
 ### 2.1 Spielablauf
 Jeder Spieler startet mit einem oder mehreren Hügeln auf einer Karte. Über diese Karte ist zufällig [wiki:Antbot#Futter Futter] verteilt. Zu beginn besitzt jeder Spieler eine Ameise. Die Aufgabe jedes Spielers besteht darin in jedem Zug für jede eigene Ameise anzugeben, in welche Richtung sich die Ameise bewegen soll. Kommt eine Ameise an einem Futter vorbei, wird dies eingesammelt und der Spieler bekommt eine weitere Ameise, die am Ameisenhügel startet.
@@ -70,7 +70,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 
 ###  2.2 Spielregeln 
 #### 2.2.1 Ameise
-{{https://bitbucket.org/antbot/antbot/downloads/Ameise.jpg}}
+![Ameise](https://github.com/antbots/AntBot/blob/master/pics/Ameise.jpg)
 
 * kann sich nach Norden, Osten, Süden, Westen bewegen oder stehen bleiben.
 * besitzt einen [[Sichtradius]] und einen Kampfradius, die Radien werden zum Spielstart vom Server an die KI übergeben.

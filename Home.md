@@ -179,7 +179,6 @@ Programmausschnitt des Bots:
 
 
 {{{
-#!java
 doTurn() {
 	organizeGameObjects();
 
@@ -187,7 +186,6 @@ doTurn() {
 		a.doLogic();
 		a.move();
 	}
-
 }
 }}}
 

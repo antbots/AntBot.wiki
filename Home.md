@@ -246,38 +246,30 @@ Orange sind Kacheln im aktuelle Sichtfeld und bilden die Menge A. Die Orange und
 
 
 Pseudocode:
-{{{
-#!java
-Tile tileToExplore() {
-     position = getPositionOf(ant);
 
-     Menge a = getAllTilesArroundPosition(position, sichtradius + 2);
-     Menge b = getAllTilesArroundPosition(position, sichtradius);
+	Tile tileToExplore() {
+		position = getPositionOf(ant);
 
-     Menge<TilesToGo> t = getUnknownTiles(b/a);
-     Tile tileToExplore;
-     if(t.size != 0 ) {
-          tileToExplore= getRandomTile(t);
-     } else {
-          t = getTilesWithLowestTimeStamp(b/a);
-          tileToExplore= getRandomTile(t);
-     }
-     return tileToExplore;
-}
-}}}
+		Menge a = getAllTilesArroundPosition(position, sichtradius + 2);
+		Menge b = getAllTilesArroundPosition(position, sichtradius);
 
+		Menge<TilesToGo> t = getUnknownTiles(b/a);
+		Tile tileToExplore;
+		if(t.size != 0 ) {
+			tileToExplore= getRandomTile(t);
+		} else {
+			t = getTilesWithLowestTimeStamp(b/a);
+			tileToExplore= getRandomTile(t);
+		}
+		return tileToExplore;
+	}
 
 Die Anzahl an Ameisen, die sich im Zustand Erkunden befinden können ist von der eigenen Gesamtanzahl an Ameisen abhängig. 
 Wie die Anzahl an Ameisen die sich im Zustand Erkunden befinden können wird mit folgender Formel in Pseudocode beschrieben berechnet:
 
-{{{
-#!java
-int getNumbersOfAntsWhichCanBeInExplorationState() {
-     return (int) (numberOfOwnAnts * 0.25) + 10;
-}
-}}}
-
-
+	int getNumbersOfAntsWhichCanBeInExplorationState() {
+		return (int) (numberOfOwnAnts * 0.25) + 10;
+	}
 
 Die + 10 ist dafür da, dasss es immer möglich ist das sich 10 Ameisen im Zustand "Erkunden" befinden können.
 
@@ -356,35 +348,32 @@ Für das Futter "Y" hat eigentlich Ameise "A" die kürzeste Distanz, sie wurde a
 Das Fütter "Z" wird von Ameise "C" eingesammelt.
 
 Pseudocode der das zuteilen von Ameise zu Futter vornimmt: 
-{{{
-#!java
-getAntToCollectFood() {
-	List antToFoodL
-	forech(ant in myAnts) {
-		List foodL = findFoodInViewRadiusOfAnt(ant);
-		if foodL.isEmpty 
-			continue;
+
+	getAntToCollectFood() {
+		List antToFoodL
+		forech(ant in myAnts) {
+			List foodL = findFoodInViewRadiusOfAnt(ant);
+			if foodL.isEmpty 
+				continue;
 	
-		forech(food in foodL) {
-			int distance = A*(ant.Position, food.Position)
-			if(distance <= X) {// damit nicht zu Futter gelaufen wird, dass sich hinter Wasser befindet, aber trozdem im Sichtfeld liegt
-				save(ant,food,distance) in antToFoodL;
+			forech(food in foodL) {
+				int distance = A*(ant.Position, food.Position)
+				if(distance <= X) {// damit nicht zu Futter gelaufen wird, dass sich hinter Wasser befindet, aber trozdem im Sichtfeld liegt
+					save(ant,food,distance) in antToFoodL;
+				}
 			}
 		}
-	}
 
-	List finalOrder
+		List finalOrder
 
-	sortObjektsAscendingDistance(antToFoodL);
-	foreach (order in antToFoodL) {
-		if(!finalOrder.contains(order.getAnt()) {
-	    		finalOrder.add(order);
+		sortObjektsAscendingDistance(antToFoodL);
+		foreach (order in antToFoodL) {
+			if(!finalOrder.contains(order.getAnt()) {
+	    			finalOrder.add(order);
+			}
 		}
+		return finalOrder;
 	}
-	return finalOrder;
-}
-}}}
-
 
 Das grundlegene Problem beim zuteilen von Ameise zum Futter, das sie sammeln soll ist, folgendes: 
 Wird über die eigene Ameisenmenge iterriert um zu ermittelt welches Futter sich am nächsten bei ihr befindet, kann es auftreten, das ein Futter einer Ameise zugewisen wird obwohl sich eine andere Ameise viel näher am Futter befindet. Die nähere Ameise soll natürlich auch das Futter einsammeln, so müsste für die vorherige Ameise ein neues Ziel ausgewählt werden, usw.. 
@@ -420,38 +409,33 @@ Bildung von Areas
 
 Pseudocode zum erstellen von Areas:
 
-{{{
-#!java
-List<Set<Tile>> buildArea() {
-	List<Set<Tile>> areas = new LinkedList<Set<Tile>>();
-	foreach(ant of myAnts) {
-		Set<Tile> tilesInRadius = getTilesInRadiusOfAnt(ant, viewRadius + 4);
-		areas.add(tilesInRadius);
+	List<Set<Tile>> buildArea() {
+		List<Set<Tile>> areas = new LinkedList<Set<Tile>>();
+		foreach(ant of myAnts) {
+			Set<Tile> tilesInRadius = getTilesInRadiusOfAnt(ant, viewRadius + 4);
+			areas.add(tilesInRadius);
+		}
+		merge(areas);
+		return areas;
 	}
-	merge(areas);
-	return areas;
-}
 
-merge(areas) {
-        foreach ( area in areas) {
-                foreach (areaTwo in areas) {
-                        if (areaTwo != area) {
-                                init new collection tmp with areaTwo;
-                                tmp.retain(area);
+	merge(areas) {
+        	foreach ( area in areas) {
+                	foreach (areaTwo in areas) {
+                        	if (areaTwo != area) {
+                                	init new collection tmp with areaTwo;
+                                	tmp.retain(area);
 
-                                if (tmp.size != 0) {
-                                        insert areaTwo in area;;
-                                        areas.remove(areaTwo);
-                                        merge(areas);
-                                        return;
-                                }
-                        }
-                }
-        }
-}
-
-}}}
-
+                                	if (tmp.size != 0) {
+                                        	insert areaTwo in area;;
+                                        	areas.remove(areaTwo);
+                                        	merge(areas);
+                                        	return;
+                                	}
+                        	}
+                	}
+        	}
+	}
 
 Befinden sich in einer Area gegnerische Ameisen, wird um diese gegnerischen Ameisen eine Angriffslinie gebildet, auf diese sich X Ameisen, die sich in dieser Area befinden darauf zubewegen sollen. Mit dem Area bilden und das nur die Ameisen auf die Angriffslinie zulaufen, die sich auch in der dazugehörigen Area befinden wird verhindert, dass sich eigene Ameisen über eine zu große Distanz fortbewegen und nicht zu einer Angriffslinie, die sich von der Distanz her viel weiter weg befindet zubewegt.
 
@@ -460,56 +444,48 @@ Das Erstellen der Angriffslinie ist zum Teil ähnlich wie das Erstellen der Area
 
 Pseudocode für das Bilden der Boarders:
 
-{{{
-#!java
+	buildBoarder() {
+		List<Set<Tile>> areas;
 
-buildBoarder() {
-	List<Set<Tile>> areas;
-
-	foreach(enemyAnt of enemyAnts) {
-		Set<Tile> tilesInRadius = getTilesInRadiusOfAnt(ant, viewRadius / 2);
-		areas.add(tilesInRadius);
-	}
-	merge(areas);
-
-	List<Boarder> = boarders;
-	foreach(area in areas) {
-		List<Tile> boarder;
-		foreach(tile in areas) {
-			foreach(neigbour of getMovableNeigbours(tile)) {
-				if(!area.contains(neighbour)) {
-					boarder.add(neighbour);
-				}
-			}
-			boarders.add(boarder);
+		foreach(enemyAnt of enemyAnts) {
+			Set<Tile> tilesInRadius = getTilesInRadiusOfAnt(ant, viewRadius / 2);
+			areas.add(tilesInRadius);
 		}
+		merge(areas);
 
+		List<Boarder> = boarders;
+		foreach(area in areas) {
+			List<Tile> boarder;
+			foreach(tile in areas) {
+				foreach(neigbour of getMovableNeigbours(tile)) {
+					if(!area.contains(neighbour)) {
+						boarder.add(neighbour);
+					}
+				}
+				boarders.add(boarder);
+			}
+		}
+		return boarders;
 	}
 
-	return boarders;
-}
+	merge(areas){
+        	foreach ( area in areas) {
+                	foreach ( areasTwo in areas) {
+                        	if (areasTwo != areas) {
+                                	init new collection tmp with areasTwo;
+                                	tmp.retain(area);
 
-merge(areas){
-        foreach ( area in areas) {
-                foreach ( areasTwo in areas) {
-                        if (areasTwo != areas) {
-                                init new collection tmp with areasTwo;
-                                tmp.retain(area);
+                                	if (tmp.size != 0) {
+                                        	insert areasTwo in areas;;
+                                        	areas.remove(areasTwo);
+                                        	merge(areas);
+                                        	return;
+                                	}
+                        	}
+                	}
+        	}
+	}
 
-                                if (tmp.size != 0) {
-                                        insert areasTwo in areas;;
-                                        areas.remove(areasTwo);
-                                        merge(areas);
-                                        return;
-                                }
-                        }
-                }
-        }
-}
-
-
-
-}}}
 
 ### 4.4 Hügel verteidigen
 
@@ -530,23 +506,20 @@ Anzahl an Ameisen die sich im Zustand Verteidigen befinden können in Abhängigk
  
 Pseudocode zum abstellen von eigenen Ameisen zum Verteidigen:
 
-{{{
-#!java
-foreach(hill of myHills) {
-        if(Tile in northeast have no defence Ant) {
-                ant on hill go to northeast;
-        }
-        if(Tile in southeast have no defence Ant) {
-                ant on hill go to southeast ;
-        }
-        if(Tile in southwest have no defence Ant) {
-                ant on hill go to southwest ;
-        }
-        if(Tile in eastwest have no defence Ant) {
-                ant on hill go to eastwest ;
-        }
-}
-}}}
+	foreach(hill of myHills) {
+        	if(Tile in northeast have no defence Ant) {
+                	ant on hill go to northeast;
+        	}
+        	if(Tile in southeast have no defence Ant) {
+                	ant on hill go to southeast ;
+        	}
+        	if(Tile in southwest have no defence Ant) {
+                	ant on hill go to southwest ;
+        	}
+        	if(Tile in eastwest have no defence Ant) {
+                	ant on hill go to eastwest ;
+        	}
+	}
 
 
 ### 4.5 Hügel angreifen 
@@ -569,29 +542,25 @@ Die [[Manhattan-Distanz]] von der blauen Ameise zum Ameisenhügel beträgt zwei 
 
 Pseudocode für den angriff auf gegnerische Ameisenhügel:
 
-{{{
-#!java
 
-Ant enemyAnt;
-List foundedOwnAnts;
+	Ant enemyAnt;
+	List foundedOwnAnts;
 
-foreach( enemyHill of enemyHills) {
-       foundedOwnAnts= ExtendedBSF(enemyHill , myAnts, 15,false);
-       enemyAnt = ExtendedBSF(enemyHill, enemyAnts, 15,true);
+	foreach( enemyHill of enemyHills) {
+		foundedOwnAnts= ExtendedBSF(enemyHill , myAnts, 15,false);
+		enemyAnt = ExtendedBSF(enemyHill, enemyAnts, 15,true);
 
-       if(enemyAnt == null) {
-              mark All own Ants to attack enemy Hill;
-              break;
-       } else {
-              foreach(ownAnt of foundedOwnAnts) {
-                     if(ManhattandistanzBeTween(enemyAnt,enemyHill) < ManhattandistanzBeTween(ownAnt, enemyHill) {
-                            mark Ant to switch State;
-                     }
-              }
-       }
-}
-}}}
-
+		if(enemyAnt == null) {
+			mark All own Ants to attack enemy Hill;
+			break;
+		} else {
+			foreach(ownAnt of foundedOwnAnts) {
+				if(ManhattandistanzBeTween(enemyAnt,enemyHill) < ManhattandistanzBeTween(ownAnt, enemyHill) {
+					mark Ant to switch State;
+				}
+			}
+		}
+	}
 
 
 ### 4.6 Gruppieren von Ameisen
@@ -615,52 +584,48 @@ Hilferuf einer Ameise wenn sie bedroht wird.
 
 Pseudocode zum Bilden der Gruppen:
 
-{{{
-#!java
-Map<Set<Ant>, Set<Ant>> buildGroups() {
-	Map<Set<Ant> ownAnts, Set<Ant> enemyAntsInRange> map;
 
-	foreach(ant of myDangerdAnts) {
-		map.put(ant, enemyAntsInRangeOfAnt);
+	Map<Set<Ant>, Set<Ant>> buildGroups() {
+		Map<Set<Ant> ownAnts, Set<Ant> enemyAntsInRange> map;
+
+		foreach(ant of myDangerdAnts) {
+			map.put(ant, enemyAntsInRangeOfAnt);
+		}
+		merge();
+		helpAnts();
+		return map;
 	}
-	merge();
-	helpAnts();
-	return map;
-}
 
-merge() {
-	foreach(entry of map) {
-		foreach(entryOne of map) {
-			if(entry != entryOne) {
-				if(entry.getEnemyAnts.containsAAnt(entry.getEnemyAnts)) {
-					if(entry.getOwnAnts().size() < GROUPSIZE || entry.getEnemyAnts().size() < GROUPSIZE) {
-						entry.getAnt().addAll(entryOne.getAnt());
-						entry.getEnemyAnts().addAll(entryOne.getEnemyAnts));
-						entry.remove(entryOne);
-						merge();
+	merge() {
+		foreach(entry of map) {
+			foreach(entryOne of map) {
+				if(entry != entryOne) {
+					if(entry.getEnemyAnts.containsAAnt(entry.getEnemyAnts)) {
+						if(entry.getOwnAnts().size() < GROUPSIZE || entry.getEnemyAnts().size() < GROUPSIZE) {
+							entry.getAnt().addAll(entryOne.getAnt());
+							entry.getEnemyAnts().addAll(entryOne.getEnemyAnts));
+							entry.remove(entryOne);
+							merge();
+						}
+						return;
 					}
-					return;
 				}
 			}
 		}
 	}
-}
 
-helpAnts(){
-	foreach(entry of map) {
+	helpAnts(){
+		foreach(entry of map) {
 
-		while(entry.getOwnAnts().size() < GROUPSIZE) {
-			foreach(ant of entry.getOwnAnts()) {
-				List helperAnts = getAntsInViewRadiusNotDangered(ant);
-				Ant helperAnt = helperAnts.getAnt();
-				entry.getOwnAnts.add(helperAnt);
+			while(entry.getOwnAnts().size() < GROUPSIZE) {
+				foreach(ant of entry.getOwnAnts()) {
+					List helperAnts = getAntsInViewRadiusNotDangered(ant);
+					Ant helperAnt = helperAnts.getAnt();
+					entry.getOwnAnts.add(helperAnt);
+				}
 			}
-		}
-	}				
-}
-
-}}}
-
+		}				
+	}
 
 
 ### 4.7 Kämpfen 

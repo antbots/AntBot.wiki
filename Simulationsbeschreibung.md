@@ -21,14 +21,14 @@ Das Spiel besteht aus mehreren Runden (engl. Turns). Eine Runde besteht aus folg
 4. Überprüfen der Bedingungen, die zum Ende des Spieles führen.
 
 ###1.2 Phases
-Phasen (engl. phases):\\
-Die verschiedenen Phasen werden nacheinander abgearbeitet. Die verschiedenen Phasen werden gleichzeitig für alle Ameisen ausgeführt.\\
+Phasen (engl. phases):
+Die verschiedenen Phasen werden nacheinander abgearbeitet. Die verschiedenen Phasen werden gleichzeitig für alle Ameisen ausgeführt.
 
-1. move: Bewege alle Ameisen anhand der übermittelten Daten.\\
-2. attack: Befinden sich "gegnerische" Ameisen im Kampfradius, werden diese Angegriffen.\\
-3. raze hills: "zerstöre" gegnerischen hügel, falls sich eine gegnerische Ameise auf einem Hügel befindet.\\
-4. gather food: Essen einsammeln\\
-5. spawn food: Essen wird auf der Karte verteilt\\
+1. move: Bewege alle Ameisen anhand der übermittelten Daten.
+2. attack: Befinden sich "gegnerische" Ameisen im Kampfradius, werden diese Angegriffen.
+3. raze hills: "zerstöre" gegnerischen hügel, falls sich eine gegnerische Ameise auf einem Hügel befindet.
+4. gather food: Essen einsammeln
+5. spawn food: Essen wird auf der Karte verteilt
 
 Die Reihenfolge dieser Phase kann in manchen Situationen wichtig sein. So stirbt zum Beispiel eine Ameise bevor neben ihr ein Futter auftaucht das diese eingesammelt hätte.
 
@@ -36,7 +36,15 @@ Die Reihenfolge dieser Phase kann in manchen Situationen wichtig sein. So stirbt
 ##2. Bot Input
 Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter als String an jede KI.
 
-|"loadtime" ----- In Millisekunden. Ist die Zeit, die ein Bot bekommt sich "vorzubereiten" nachdem das "ready" Signal gekommen ist.\\"turntime" ----- In Millisekunden. Ist die Zeit, die eine KI für eine Turn hat.\\"rows" -------- Anzahl der Zeilen die eine Karte besitzt.\\"cols" --------- Anzahl der Spalten die eine Karte besitzt.\\"turns" -------- Maximale Anzahl von Runden (truns) eines Spieles.\\"viewradius2" -- Sichtradius einer Ameise in Quadraten.\\"attackradius2" - Kampfradius in Quadraten.\\"spawnradius2" - # food gathering radius squared (name is an unfortunate historical artifact)\\"player_seed"  -- # seed for random number generator, useful for reproducing games\\|
+"loadtime" ----- In Millisekunden. Ist die Zeit, die ein Bot bekommt sich "vorzubereiten" nachdem das "ready" Signal gekommen ist.
+"turntime" ----- In Millisekunden. Ist die Zeit, die eine KI für eine Turn hat.
+"rows" -------- Anzahl der Zeilen die eine Karte besitzt.
+"cols" --------- Anzahl der Spalten die eine Karte besitzt.
+"turns" -------- Maximale Anzahl von Runden (truns) eines Spieles.
+"viewradius2" -- Sichtradius einer Ameise in Quadraten.
+"attackradius2" - Kampfradius in Quadraten.
+"spawnradius2" - # food gathering radius squared (name is an unfortunate historical artifact)
+"player_seed"  -- # seed for random number generator, useful for reproducing games
 
 Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:
 

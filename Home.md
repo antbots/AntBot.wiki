@@ -125,14 +125,15 @@ Die Menge der Quadrate die nicht im Sichtfeld von den eigenen Ameisen befinden w
 
 Die Karten sind in einem .map Format abgespeichert. Diese bestehen aus ASCII codierten Zeichen für das Spieldfeld, sowie Informationen über die Spieleranzahl, Reihengröße und Spaltengröße.
 
-|rows 5|
-|cols 5|
+|rows 5   |
+|cols 5   |
 |players 2|
-|m .....|
-|m .a.0.|
-|m .....|
-|m .1.b.|
-|m.....|
+|m .....  |
+|m .a.0.  |
+|m .....  |
+|m .1.b.  |
+|m.....   |
+
 Beispielkarte
 
 ![Beispielkarte](https://github.com/antbots/AntBot/blob/master/pics/BeispielASCIIToPicture.jpg)

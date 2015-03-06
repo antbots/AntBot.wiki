@@ -764,14 +764,15 @@ Nach der Präsentation haben wir gemerkt das ein Parameter unter 4.6 Gruppieren 
 2. Kleine verwinkelte Karte:
 
 | Platzierung | Gewonnen | Verloren | Spiele gesamt |
-| 1 | 0 | 20 | 20 |
-| 80  | 11 | 9 | 20 |
-| 106 | 9 | 11 | 20 |
-| 297 | 15 | 5 | 20 | 
-| 567 | 20 | 0 | 20 |
-| 600 | 20 | 0 | 20 |
-| 750 | 20 | 0 | 20 |
-| 850 | 20 | 0 | 20 |
+|-------------|:--------:|---------:|--------------:|
+| 1           | 0        | 20       | 20            |
+| 80          | 11       | 9        | 20            |
+| 106         | 9        | 11       | 20            |
+| 297         | 15       | 5        | 20            | 
+| 567         | 20       | 0        | 20            |
+| 600         | 20       | 0        | 20            |
+| 750         | 20       | 0        | 20            |
+| 850         | 20       | 0        | 20            |
 
 
 Somit sieht man das diese kleine änderung schon eine große Auswirkung hat und sich unser Bot schon auf Rang 80 - 106 verbessert hat.

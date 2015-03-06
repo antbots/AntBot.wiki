@@ -146,8 +146,8 @@ Karte die von zuschauern gesehen wird
 Die Simulation ist ein in Phyton geschriebenes Programm welches In-und Ouput von allen beteiligten Bots behandelt und den Ablauf des Spiels realisiert. Die Kommunikation zwischen Simulation und Bot geschieht in beide Richtungen über String ausgaben.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/kommunikation_simulation.png}}|
-|  ''Kommunikation zwischen Simulation und Bot''      |
+![Kommunikation zwischen Simulation und Bot](https://github.com/antbots/AntBot/blob/master/pics/kommunikation_simulation.png)
+Kommunikation zwischen Simulation und Bot
 
 
 Die Simulation überträgt dem Bot ausschließlich Karteninformationen. Dazu gehören Kartenquadrate sowie Informationen über Konfigurationsparameter. Der Bot hingegen teilt der Simulation nur Informationen über die Bewegungen der eignen Ameisen mit.
@@ -239,8 +239,8 @@ Damit die Ameise sich auf die Kachel hinzubewegt wird der kürzeste Weg mittels 
 
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/ExplorationExample.jpg}}|
-|  //Beispiel für das Ermitteln der Kachel für die Exploration//      |
+![Exploration](https://github.com/antbots/AntBot/blob/master/pics/ExplorationExample.jpg)
+Beispiel für das Ermitteln der Kachel für die Exploration
 
 
 
@@ -284,34 +284,43 @@ int getNumbersOfAntsWhichCanBeInExplorationState() {
 Die + 10 ist dafür da, dasss es immer möglich ist das sich 10 Ameisen im Zustand "Erkunden" befinden können.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/ErkundungsAmeisenDiagramm.jpg}}|
-|       //Anzahl an Ameisen die sich im Zustand erkunden befinden können in Abhängigkeit der Anzahl von eigenen Ameisen//  |
+![Erkundung](https://github.com/antbots/AntBot/blob/master/pics/ErkundungsAmeisenDiagramm.jpg)
+Anzahl an Ameisen die sich im Zustand erkunden befinden können in Abhängigkeit der Anzahl von eigenen Ameisen
 
 
 
 Hier sind zwei verschiedene Spielphasen des Spieles zu sehen. Erstens im sehr frühen Spiel und zweitens in den letzten Runden es ist gut zu sehen, wie die Karte erkundet wird.
 
-|{{https://bitbucket.org/antbot/antbot/downloads/ExplorationEarlyGame.jpg}}|{{https://bitbucket.org/antbot/antbot/downloads/ExplorationLastRounds.jpg}}|
-|  //Karte im frühen Spiel//      |     //Karte im späten Spiel//      |
+![Exploration am Anfang](https://github.com/antbots/AntBot/blob/master/pics/ExplorationEarlyGame.jpg)
+Karte im frühen Spiel
+
+![Exploration am Ende](https://github.com/antbots/AntBot/blob/master/pics/ExplorationLastRounds.jpg)
+Karte im späten Spiel
 
 
 Als Textausgabe würde die Exploration wie folgt aussehen, wobei die durchgezogenen Linie noch nicht erforschtes Gebiet darstellen, der Rest kann der Legende vom Punkt 2.3 Aufbau des Spielfelds entnommen werden.
 
 1. Kleine Karte
 
-|{{https://bitbucket.org/antbot/antbot/downloads/KleineKarteZuBeginnDesSpieles.jpg}}|{{https://bitbucket.org/antbot/antbot/downloads/KleineKarteMitteDesSpieles.jpg}}|{{https://bitbucket.org/antbot/antbot/downloads/KleineKarteEndeDesSpieles.jpg}}|
-|  //Karte im frühen Spiel//      |     //Karte im mitten im Spiel//      |    //Karte im späten Spiel//      |
+![Kleine Karte zu Begin](https://github.com/antbots/AntBot/blob/master/pics/KleineKarteZuBeginnDesSpieles.jpg)
+Karte im frühen Spiel
+
+![Kleine Karte mitte des Spiels](https://github.com/antbots/AntBot/blob/master/pics/KleineKarteMitteDesSpieles.jpg)
+Karte im mitten im Spiel
+
+![Kleine Karte ende des Spiels](https://github.com/antbots/AntBot/blob/master/pics/KleineKarteEndeDesSpieles.jpg)
+Karte im späten Spiel
 
 2. Weitläufige Karte
 
-|{{https://bitbucket.org/antbot/antbot/downloads/WeitlaeufigeKarteErkundetCaRunde1.jpg}}|
-|  //Karte im frühen Spiel//      |
+![Weitläufige Karte am Anfang](https://github.com/antbots/AntBot/blob/master/pics/WeitlaeufigeKarteErkundetCaRunde1.jpg)
+Karte im frühen Spiel
 
-|{{https://bitbucket.org/antbot/antbot/downloads/WeitlaeufigeKarteErkundetCaRunde100.jpg}}|
-||   //Karte im mitten im Spiel//      ||
+![Weitläufige Karte mitte des Spiels](https://github.com/antbots/AntBot/blob/master/pics/WeitlaeufigeKarteErkundetCaRunde100.jpg)
+Karte im mitten im Spiel
 
-|{{https://bitbucket.org/antbot/antbot/downloads/WeitlaeufigeKarteErkundetCaRundeGegenKurzVorSieg.jpg}}|
-|      //Karte im späten Spiel//      |
+![Weitläufige Karte ende des Spiels](https://github.com/antbots/AntBot/blob/master/pics/WeitlaeufigeKarteErkundetCaRundeGegenKurzVorSieg.jpg)
+Karte im späten Spiel
 
         
 ###  4.2 Futter sammeln
@@ -383,12 +392,12 @@ Ein weiterer Nachteil der [[Breitensuche]] ist, das sie eine „schlechte“ Lau
 Mit Angriffslinie ist hier eine Linie mit Abstand X um die gegnerischen Ameisen herum gemeint, zu der die eigenen Ameisen laufen sollen. Um somit die eigene Ameisen in die Richtung zu bewegen, in der sich die gegnerischen Ameisen befinden. Hierbei muss speziell auf die Spielsituation mit mehreren eigenen Hügeln geachtet werden. Sollte es mehrere eigene Hügel geben, darf folgendes Szenario nicht eintritt.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/Angriffslinie.jpg}}|
-|  //Angriffslinie//   |
+![Angriffslinie](https://github.com/antbots/AntBot/blob/master/pics/Angriffslinie.jpg)
+Angriffslinie
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/BoarderProblem.jpg}}|
-|  //Bildung von Areas//   |
+![Boarder Problem](https://github.com/antbots/AntBot/blob/master/pics/BoarderProblem.jpg)
+Bildung von Areas
 
 
 Die Ameisen sollen sich zu der jeweiligen Angriffslinie fortbewegen, die sich am "nächsten" bei ihnen befindet. Da es Laufzeittechnisch nicht sinnvoll ist, zu jeder Kachel die Distanz zu berechnen und daraus diejenige herrauszusuchen, die die geringste Distanz zur Ameisen aufweißt, werden sogenannte Areas (Gebiete) gebildet. 
@@ -396,8 +405,8 @@ Die Ameisen sollen sich zu der jeweiligen Angriffslinie fortbewegen, die sich am
 Eine Area besteht im kleinsten Fall aus allen Kacheln, die sich im Sichtradius + 2 um eine eigene Ameise befinden.
 Überschneiden sich nun zwei eigene Areas, d.h. eine Kachel befindet sich in zwei Areas, werden diese Areas "gemergt" und es entsteht eine größere Area, diese besteht aus allen Kacheln im Sichtradius + 2 dieser beiden eigenen Ameisen. Der "mergen" Vorgang wird solange rekursiv ausgeführt, bis es keine Kacheln mehr gibt, die sich in zwei unterschiedlichen Areas befinden.
 
-|{{https://bitbucket.org/antbot/antbot/downloads/Area.jpg}}|
-|    //Bildung von Areas//      |
+![Area](https://github.com/antbots/AntBot/blob/master/pics/Area.jpg)
+Bildung von Areas
 
 
 Pseudocode zum erstellen von Areas:
@@ -501,12 +510,12 @@ Eine Verteidigungsstrategie mit dem Zurückrufen von eigenen Ameisen zur Unterst
 Der Algorithmus:
 Eine Ameise, die sich auf dem Ameisenhügel und im Initial Zustand befindet. Kommt nur zur Verteidigung in Frage. Die Anzahl an verteidigenden Ameisen ist wie zuvor genannt abhängig von der eigenen Anzahl an Ameisen und ist pro Hügel auf vier Ameisen begrenzt. Diese werden nach und nach eine Kachel im Nordosten, Südosten, Südwesten und Ostwesten abgestellt.
 
-|{{https://bitbucket.org/antbot/antbot/downloads/Verteidigen.jpg}}|
-|  //Ameisen bewachen den eigenen Hügel//      |
+![Verteidigen](https://github.com/antbots/AntBot/blob/master/pics/Verteidigen.jpg)
+Ameisen bewachen den eigenen Hügel
 
  
-|{{https://bitbucket.org/antbot/antbot/downloads/VerteidigungDiagramm.jpg}}|
-|  //Anzahl an Ameisen die sich im Zustand Verteidigen befinden können in Abhängigkeit der Anzahl an eigenen Ameisen//      |
+![Verteidigung Diagramm](https://github.com/antbots/AntBot/blob/master/pics/VerteidigungDiagramm.jpg)
+Anzahl an Ameisen die sich im Zustand Verteidigen befinden können in Abhängigkeit der Anzahl an eigenen Ameisen.
 
  
 Pseudocode zum abstellen von eigenen Ameisen zum Verteidigen:
@@ -541,8 +550,8 @@ Mit Hilfe der [[Manhattan-Distanz]] wird die Distanz von der gefundenen gegneris
 Deshalb wird dieser Algorithmus jedesmal ausgeführt, sollte sich ein gegnerischer Ameisenhügel im Sichtfeld einer eigenen Ameise befinden.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/AmeisenhuegelAngreifen.jpg}}|
-|  //Gegnerischen Ameisenhügel angreifen//      |
+![Ameisenhügel angreifen](https://github.com/antbots/AntBot/blob/master/pics/AmeisenhuegelAngreifen.jpg)
+Gegnerischen Ameisenhügel angreifen
 
 Die [[Manhattan-Distanz]] von der blauen Ameise zum Ameisenhügel beträgt zwei und die [[Manhattan-Distanz]] von der gelben Ameise zum Ameisenhügel beträgt vier. Da zwei kleiner vier ist, bewegt sich die blaue Ameise auf den gegnerischen Ameisenhügel zu.
 
@@ -583,12 +592,12 @@ Ist es möglich werden auch eigene Ameisen zu Hilfe gerufen. Das bedeutet, ist e
 Sind diese Schritte alle durchlaufen werden die Kombinationen von eigenen und gegnerischen Ameisen Gruppen dem [[AlphaBeta]] Algorithmus übergeben.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/gruppenbildung.png}}|
-|  //Gruppenbildung//      |
+![Gruppenbildung](https://github.com/antbots/AntBot/blob/master/pics/gruppenbildung.png)
+Gruppenbildung
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/Hilferufen.jpg}}|
-|  //Hilferuf einer Ameise wenn sie bedroht wird//      |
+![Hilferufen](https://github.com/antbots/AntBot/blob/master/pics/Hilferufen.jpg)
+Hilferuf einer Ameise wenn sie bedroht wird.
 
 
 Pseudocode zum Bilden der Gruppen:
@@ -667,19 +676,19 @@ Die Strings werden von einer von uns erstellten Klasse generiert. So sind die Ei
 Der Visualizer ist nützlich um die Algorithmen graphisch darzustellen und hilft dabei auch beim Debuggen.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/visualizer.jpg}}|
-|  //Visualizer\\Grün: Weg zum Futter\\Weiß: Erkundungsweg\\Cyan: Angriffslinie//      |
+![Visualizer](https://github.com/antbots/AntBot/blob/master/pics/visualizer.jpg)
+Grün: Weg zum Futter, Weiß: Erkundungsweg, Cyan: Angriffslinie
 
 
-[[ https://github.com/j-h-a/aichallenge Github|link]]
+[[AI challenge Github Link](https://github.com/j-h-a/aichallenge)
 
 ### 5.2 Eigener Karteneditor 
 
 Der Karteneditor ist ein selbst in C# geschriebenes Programm. Mit ihm können Karten in jeder Größe für die Ant-Simulation erstellt werden. Ausführbar ist er über eine .exe und bietet alle in der Ant-Simulation möglichen Spielobjekte zum platzieren an. Außerdem können Karten geladen und gespeichert werden.
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/amg.png}}|
-|  //Karteneditor//      |
+![AMG](https://github.com/antbots/AntBot/blob/master/pics/amg.png)
+Karteneditor
 
 
 Die Funktionsweise ist simpel. Die Karte wird in einem 2D-Gitter erstellt, mit x Reihen und y Spalten. Jedes Element (x,y) hat eine Eigenschaft (Wasser, Ameise, Hügel etc.). Diese Eigenschaft wird grafisch dargestellt und beim abspeichern in das Simulationsformat (.map) konvertiert.
@@ -687,8 +696,8 @@ Die Funktionsweise ist simpel. Die Karte wird in einem 2D-Gitter erstellt, mit x
 Der Karteneditor ist besonders praktisch um Testkarten für den Erkundungsalgorithmus und den Angriffsalgorithmus zu erstellen. Er bietet sich auch als eine Hilfe für das Debuggen, indem Szenarien in denen es zu Fehlern kommt nachgestellt werden können. Im folgenden eine Beispieltestkarte für das Erkunden:
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/exploration_2.png}}|
-|  //Testkarte für die Erkundung//      |
+![Exploration](https://github.com/antbots/AntBot/blob/master/pics/exploration_2.png)
+Testkarte für die Erkundung
 
 
 
@@ -712,7 +721,7 @@ Getestet haben wir unseren Bot auf zwei unterschiedlichen Karten, eine Weitläuf
 
 1. Weitläufige Karte:
 
-|{{https://bitbucket.org/antbot/antbot/downloads/WeitlaeufigeKarte.jpg}}|
+![Weitläufige Karte](https://github.com/antbots/AntBot/blob/master/pics/WeitlaeufigeKarte.jpg)
 
 
 Es wurden folgende Ergebnise erzieht:
@@ -734,7 +743,7 @@ Es wurden folgende Ergebnise erzieht:
 2. Kleine verwinkelte Karte:
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/KleineKarte.jpg}}|
+![Kleine Karte](https://github.com/antbots/AntBot/blob/master/pics/KleineKarte.jpg)
 
 
 Es wurden folgende Ergebnise erzieht:
@@ -795,7 +804,7 @@ Die allgemeine Bewegung der Ameisen könnte jedoch noch verbessert werden. Zum B
 
 ### 6.2 Performance
 
-Der Bot ist, anders als der Bot von [|https://github.com/xathis/AI-Challenge-2011-bot/blob/master/Strategy.java|Xathis]], durch die Verwendung von Zuständen übersichtlich geschrieben und lässt sich dadurch mit weiteren Zuständen leicht erweitern. Mit einer Konfigurationsdatei kann der Bot zudem durch das verändern der Parameter der Algorithmen angepasst werden.
+Der Bot ist, anders als der Bot von [Xathis](https://github.com/xathis/AI-Challenge-2011-bot/blob/master/Strategy.java), durch die Verwendung von Zuständen übersichtlich geschrieben und lässt sich dadurch mit weiteren Zuständen leicht erweitern. Mit einer Konfigurationsdatei kann der Bot zudem durch das verändern der Parameter der Algorithmen angepasst werden.
 
 Die Laufzeit ist jedoch durch den [[AlphaBeta]] Algorithmus bei vielen stattfindenden Kämpfen nicht gut. Ohne den [[AlphaBeta]] Algorithmus kann das offizielle Turnlimit von 500 ms eingehalten werden. Das Turnlimit ist für unsere Spiele jedoch nicht wichtig, da wir an dem Contest nicht aktiv teilnehmen. Deshalb haben wir das Turnlimit erhöht, damit wir den [[AlphaBeta]] Algorithmus nicht durch die Anzahl der beteiligten Ameisen pro Team kürzen müssen. Die Gruppen, die dem [[AlphaBeta]] übergeben werden ( eigene Ameisen Gruppe und die dazugehörige gegnerische Ameisengruppe ) werden auf je 3 Ameisen pro Gruppe begrenzt.
 

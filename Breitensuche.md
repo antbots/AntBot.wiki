@@ -18,8 +18,9 @@ Dazu werden zuerst alle Knoten besucht, die vom Ausgangsknoten erreichbar sind. 
 Bei der Breitensuche wird ein Startknoten a ausgewählt. Von diesem Knoten wird nun jede Kante betrachtet und geprüft, ob der durch die Kante verbundene Knoten schon besucht bzw. der gesuchte Knoten ist. Ist es noch nicht der gesuchte Knoten, wird der Knoten in einer Schlange abgespeichert und im nächsten Schritt bearbeitet. Bei der Breitensuche werden zuerst alle direkten nachfolgenden Knoten bearbeitet und nicht wie in der Tiefensuche einem kompletten Pfad in die Tiefe des Graphen gefolgt. Mit Pfad ist hier ein zusammenhängender Ast von Knoten, die in die Tiefe des Graphen gehen gemeint. Sind alle Kanten des Ausgangsknoten besucht worden, wird aus der Schlange der erste Knoten entnommen und das Verfahren wird wiederholt.  
 
 
-|{{https://bitbucket.org/antbot/antbot/downloads/breitensuche.jpg}}|
-|  //Beispiel für eine Breitensuche//      |
+![Breitensuche](https://github.com/antbots/AntBot/blob/master/pics/breitensuche.jpg)
+
+Beispiel für eine Breitensuche
 
 
 Anhand des Schaubildes "Beispiel für eine Breitensuche" wird die Breitensuche visuell dargestellt. Es werden zuerst due Knoten vom Startpunkt aus besucht, die in einem Schritt zu erreiche sind, das wäre Knoten 2,3,4. Danach werden die Knoten besucht, die in 2 Schritten erreichbar sind, das wäre Knoten 5,6,7,8. Zum Schluss werden die Knoten besucht, die in 3 Schritten erreichbar sind, das wäre dann Knoten 9, 10, 11.  

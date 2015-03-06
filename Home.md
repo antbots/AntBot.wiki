@@ -178,12 +178,12 @@ Die Agenten besitzen die folgende Eigenschaften eines Software-Agents:
 Programmausschnitt des Bots:
 
     doTurn() {
-	organizeGameObjects();
+		organizeGameObjects();
 
-	foreach(Ant a){
-		a.doLogic();
-		a.move();
-	}
+		foreach(Ant a){
+			a.doLogic();
+			a.move();
+		}
     }
 
 Die Zustände der Ameisen werden mit dem [[StatePattern]] realisiert. Insgesammt gibt es 7 [[Zustände]] die unter den folgenden Links nachgelesen werden können:

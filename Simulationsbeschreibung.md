@@ -33,7 +33,7 @@ Die verschiedenen Phasen werden nacheinander abgearbeitet. Die verschiedenen Pha
 Die Reihenfolge dieser Phase kann in manchen Situationen wichtig sein. So stirbt zum Beispiel eine Ameise bevor neben ihr ein Futter auftaucht das diese eingesammelt hätte.
 
 
-##2. Bot Input
+##2. Bot Input  
 Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter als String an jede KI.
 ---
 "loadtime" ----- In Millisekunden. Ist die Zeit, die ein Bot bekommt sich "vorzubereiten" nachdem das "ready" Signal gekommen ist.  
@@ -46,7 +46,7 @@ Die Simulation übergibt in der ersten Runde (turn 0) die folgenden Parameter al
 "spawnradius2" - # food gathering radius squared (name is an unfortunate historical artifact)  
 "player_seed"  -- # seed for random number generator, useful for reproducing games  
 ---
-Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:
+Zum Beispiel werden folgende Daten in der ersten Runde an jeden Spieler übermittelt:  
 ---
 turn 0  
 loadtime 3000  turntime 1000  
@@ -58,7 +58,8 @@ attackradius2 5
 spawnradius2 1  
 player_seed 42  
 ready
----
+---  
+
 Weitere Informationen zu der Übertragung der Daten von Simulation zu Bot:
 * jede weitere Runde übergibt die Simulation die aktuelle turn (Rundennummer).
 * jeder Ki, werden alle Sichtfelder der eigenen Ameisen übertragen.
@@ -71,14 +72,16 @@ Weitere Informationen zu der Übertragung der Daten von Simulation zu Bot:
 Mit folgenden Strings übermittelt die Simulation, der KI, die oben genannten Situationen:
 ---
 turn a - steht für die Runde a, die maximale Anzahl an Runden wir zu beginn mit dem Parameter "turns x" bekannt gegeben.  
+
 f x y - steht für Essen (food) an den Koordinaten x y.  
 w x y - steht für Wasser (water) an den Koordinaten x y.  
 a x y z - steht für Ameise (ant) an den Koordinaten x y, des Spielers z.  
 h x y z - steht für Ameisenhügel (hill) an den Koordinaten x y, des Spielers z.  
 d x y z - steht für eine tote Ameise (dead) an den Koordinaten x y, des Spielers z.
 ---
-Ein Beispiel:
+Ein Beispiel:  
 ---
+
 turn 1  
 f 6 5  
 w 7 6  

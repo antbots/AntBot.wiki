@@ -2,21 +2,6 @@
 
 Der [[AlphaBeta]] Algorithmus ist eine Variante des Min-Max Algorithmus. Er wird dazu verwenden den besten Spielzug zu finden und besitzt gegenüber dem Min-Max Algorithmus eine Mechanik, um den Suchbaum zu kürzen.
 
-
-## Inhaltsverzeichnis  
-
-* 1. Eigenschaften
-* 2. Der Algorithmus
-** 2.1 Generierung möglicher Züge
-** 2.2 Simulation der Züge
-** 2.3 Evaluationnsfunktion
-** 2.4 AlphaBeta Prunning
-** 2.5 Vergleich von Min-Max und AlphaBeta
-** 2.6 Laufzeit
-* 3. Pseudo-Code
-
-
-
 ## 1. Eigenschaften  
 
 

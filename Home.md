@@ -5,6 +5,7 @@ Google veranstaltete im Herbst 2011 einen Programmierwettbewerb. In diesem Wettb
 
 ##Präsentation
 
+[Link zur Präsentation](https://github.com/antbots/AntBot/blob/master/TeamprojektAntBot.pptx?raw=true)
 [Link zur Präsentation](https://bitbucket.org/antbot/antbot/downloads/TeamprojektAntBot.pptx)
 
 # Inhaltsverzeichnis

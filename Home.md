@@ -143,8 +143,16 @@ Beispielkarte
 Karte die von zuschauern gesehen wird
 
 
-|   Legende      |
-|.   = land\\%   = water\\*   = food\\!   = dead ant or ants\\?   = unseen territory\\a-j = ant\\A-J = ant on its own hill\\0-9 = hill|
+|Legende                  |
+|-------------------------|
+|.   = land               |
+|%   = water              |
+|*   = food               |
+|!   = dead ant or ants   |
+|?   = unseen territory   |
+|a-j = ant                |
+|A-J = ant on its own hill|
+|0-9 = hill               |
 
 
 ### 2.4 Simulationsbeschreibung

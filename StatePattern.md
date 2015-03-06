@@ -15,6 +15,7 @@ Das State Pattern kommt aus der Softwareentwicklung, ist ein Entwurfsmuster und 
 Da der Zustand eines Objektes ausschlaggebend ist, wie sich das Objekt verhält, soll durch die übliche Implementierung verhindert werden, dass eine große Swicht-Anweisung verwendet wird. Hierbei soll jede der einzelnen Anweisungen in einer eigenen Klasse ( ConcreteStateX ) implementiert werden. Dadurch wird erreicht, dass der Zustand des Objektes selbst ein Objekt ist. Für die möglichen Zustände wird eine einheitliche Schnittstelle ( State ) definiert. Das Objekt ( Context ), dessen Zustand geändert werden soll, aggregiert eines der Zustandsobjekte ( ConcreteStateX ).
 
 ![State Pattern](https://github.com/antbots/AntBot/blob/master/pics/statePattern.jpg)
+
 Beispiel für State Pattern
 
 

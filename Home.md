@@ -59,7 +59,7 @@ Das Ziel der Projektarbeit ist es einen Bot für die Ants AI Challenge in Java z
 Ants ist ein rundenbasiertes Mehrspieler-Strategie-Spiel, das sich auf einer Fläche von Land, mit Wasser als Hindernisse und Lebensmittel die zufällig verteilt werden, abspielt. Jeder Spieler hat einen oder mehrere Hügel, die Ameisen hervorbringen. Das Ziel für die Spieler ist es soviele feindlichen Ameisenhügel wie möglich zu suchen und zerstören, während sie gleichzeitig ihre eigene Hügel verteidigen. Die Spieler müssen auch Futter sammlen, damit sie sich vermehren können. Sind Spielerhügel zerstört können diese keine Ameisen mehr hervorbingen.
 
 
-![](https://github.com/antbots/AntBot/blob/master/pics/ants.png)
+![Ants](https://github.com/antbots/AntBot/blob/master/pics/ants.png)
 Beispiel für den Aufbau einer Karte
 
 ### 2.1 Spielablauf
@@ -80,7 +80,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 
 
 #### 2.2.2 Futter 
-{{https://bitbucket.org/antbot/antbot/downloads/Essen.jpg}}
+![Essen](https://github.com/antbots/AntBot/blob/master/pics/Essen.jpg)
 
 * besitzt einen Sammelradius. Befindet sich eine Ameise in diesem Radius wird es von der Ameise aufgesammelt.
 * befinden sich zwei Ameisen in dem Sammelradius wird das Essen zerstört und niemand kann es einsammeln.
@@ -89,7 +89,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 * Futter wird von der Simulation über die Zeit hinweg zufällig auf der Karte verteilt.
 
 #### 2.2.3 Hügel 
-{{https://bitbucket.org/antbot/antbot/downloads/Ameisenhuegel.jpg}}
+![Ameisenhügel](https://github.com/antbots/AntBot/blob/master/pics/Ameisenhuegel.jpg)
 
 * jeder Spieler besitzt, je nach Karte, einen oder mehrere Ameisenhügel.
 * aus Hügel kommen die eigenen Ameisen, wenn ein Futter eingesammelt wurde.
@@ -98,7 +98,7 @@ Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und al
 * befindet sich eine feindliche Ameise auf einem eigenen Ameisenhügel wird dieser zerstört.
 
 #### 2.2.4 Wasser
-{{https://bitbucket.org/antbot/antbot/downloads/Wasser.jpg}}
+![Wasser](https://github.com/antbots/AntBot/blob/master/pics/Wasser.jpg)
 
 * Wasser ist ein Element, auf dem man sich nicht bewegen kann.
 * wird trotzdem versucht sich auf einem Wasserfeld zu bewegen, wird dieser Zug ignoriert und die Ameise bleibt für diesen Zug auf ihrem momentanen Feld stehen.
@@ -124,7 +124,7 @@ Die Menge der Quadrate die nicht im Sichtfeld von den eigenen Ameisen befinden w
 
 Die Karten sind in einem .map Format abgespeichert. Diese bestehen aus ASCII codierten Zeichen für das Spieldfeld, sowie Informationen über die Spieleranzahl, Reihengröße und Spaltengröße.
 
-|rows 5\\cols 5\\players 2\\m .....\\m .a.0.\\m .....\\m .1.b.\\m.....|{{https://bitbucket.org/antbot/antbot/downloads/BeispielASCIIToPicture.jpg}}|
+|rows 5\\cols 5\\players 2\\m .....\\m .a.0.\\m .....\\m .1.b.\\m.....|![Beispielkarte](https://github.com/antbots/AntBot/blob/master/pics/BeispielASCIIToPicture.jpg)|
 |   Beispielkarte      |  //Karte die von zuschauern gesehen wird//      |
 
 

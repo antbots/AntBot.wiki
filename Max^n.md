@@ -113,7 +113,7 @@ Für unser Problem ergibt sich also folgendes:
   
 b = 5^n^ (n = Anzahl der Ameisen; 5 = Anzahl der Bewegungsrichtungen;)  
   
-Insg.: (5^n^)^d^  
+**Insg.**: (5^n^)^d^  
   
 Dieses Laufzeitproblem war der Grund, wieso wir auf den [[AlphaBeta]] Algorithmus umgestiegen sind.  
   

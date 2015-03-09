@@ -65,7 +65,7 @@ Beispiel für den Aufbau einer Karte
   
 ### 2.1 Spielablauf  
  
-Jeder Spieler startet mit einem oder mehreren Hügeln auf einer Karte. Über diese Karte ist zufällig [wiki:Antbot#Futter Futter] verteilt. Zu beginn besitzt jeder Spieler eine Ameise. Die Aufgabe jedes Spielers besteht darin in jedem Zug für jede eigene Ameise anzugeben, in welche Richtung sich die Ameise bewegen soll. Kommt eine Ameise an einem Futter vorbei, wird dies eingesammelt und der Spieler bekommt eine weitere Ameise, die am Ameisenhügel startet.  
+Jeder Spieler startet mit einem oder mehreren Hügeln auf einer Karte. Über diese Karte ist zufällig Futter verteilt. Zu beginn besitzt jeder Spieler eine Ameise. Die Aufgabe jedes Spielers besteht darin in jedem Zug für jede eigene Ameise anzugeben, in welche Richtung sich die Ameise bewegen soll. Kommt eine Ameise an einem Futter vorbei, wird dies eingesammelt und der Spieler bekommt eine weitere Ameise, die am Ameisenhügel startet.  
 Treffen feindliche Ameisen aufeinander, werden sie automatisch in einen Kampf verwickelt. Es gibt verschiedene Kampfsituationen, die sich unterschiedliche auflösen.  
   
 Ziel des Spieles ist es sich durch das Einsammeln von Futter zu vermehren und alle anderen Ameisenteams auszulöschen. Ist einer der Siegbedingungen erfüllt, ist das Spiel zu Ende.  
@@ -238,7 +238,7 @@ Hiefür besitzt jedes Kachel in der Map einen "Zeitstempel" wann die jeweilge Ka
 Gibt es beim bilden der Differenzmenge Kacheln mit dem Zustand "unknown" wird aus allen Kacheln mit diesem Zustand zufällig eines ausgewählt, dass wie später beschrieben für die Exploration verwendet wird. Befindet sich in der Differenzmenge keine Kachel mit dem Zustand "unknown" wird zufällig eine Kachel allen Kacheln mit dem spätesten Zeitstempel ( kleinste Rundennummer ) ausgewählt.  
   
 Auf diese Kachel bewegt sich die Ameise zu, solange sie sich im Zustand Exploration befindet und die ausgewählte Kachel im Zustand "unknown" ist.  
-Damit die Ameise sich auf die Kachel hinzubewegt wird der kürzeste Weg mittels [wiki:Antbot/Astern A*-Algorithmus] ermittelt. Weist die Kachel, auf die sich die Ameise zubewegt nicht mehr den Zustand "unknown" auf, wird wieder wie oben beschrieben eine neue Kachel ausgewählt, auf die sie sich zubewegen soll. Dies wird solange wiederholt, bis die Ameise ihren Zustand wechselt.  
+Damit die Ameise sich auf die Kachel hinzubewegt wird der kürzeste Weg mittels [[Astern]] A*-Algorithmus ermittelt. Weist die Kachel, auf die sich die Ameise zubewegt nicht mehr den Zustand "unknown" auf, wird wieder wie oben beschrieben eine neue Kachel ausgewählt, auf die sie sich zubewegen soll. Dies wird solange wiederholt, bis die Ameise ihren Zustand wechselt.  
   
 ![Exploration](https://github.com/antbots/AntBot/blob/master/pics/ExplorationExample.jpg)  
   
@@ -323,7 +323,7 @@ Karte im späten Spiel
   
 Das Einsammel des Futters ist neben dem Kampf mit anderen Ameisen das wichtigste Spielgeschehen. Durch das Einsammeln eines Futters wird die eigene Ameisenpopulation erhöht. Ein eingesammeltes Futter entspricht hierbei einer neu erscheinenden Ameise auf einem eigenen Ameisenhügel. Zu beginn jeder Spielrunde wird der Food-Manager hierfür aufgerufen. Dieser besitzt die Aufgabe, das Futter so einsammeln zu lassen, dass es immer von Ameisen eingesammelt wird, die den kürzesten Weg zu diesem Futter haben.  
 Hierfür wird für jede Ameise ermittelt welches Futter sich in ihrem Sichtradius befindet. Zu den im Sichtradius gefundenen Futtern wird mittels 
-[wiki:Antbot/Astern A*-Algorithmus] dessen Distanz zueinander ermittelt. In einem dafür vorgesehenen Objekt wir die Position des Futters sowie die der Ameise und die Distanz zwischen Futter und Ameise abgespeichert. Diese Objekte werden in einer Liste verwaltet. Wurden zu allen Ameisen und deren Futter im Sichtradius die Distanz ermittelt wird mit dem nächsten Schritt fortgefahren.  
+[[Astern]] A*-Algorithmus dessen Distanz zueinander ermittelt. In einem dafür vorgesehenen Objekt wir die Position des Futters sowie die der Ameise und die Distanz zwischen Futter und Ameise abgespeichert. Diese Objekte werden in einer Liste verwaltet. Wurden zu allen Ameisen und deren Futter im Sichtradius die Distanz ermittelt wird mit dem nächsten Schritt fortgefahren.  
 Aus dieser Liste werden nun die Objekte genommen, die die kürzeste Ameisen - Futter Distanz aufweißt. Hat hierbei eine Ameise zu zwei Futtern den kürzesten Weg bewegt sie sich zu dem mit der kürzesten Distanz. Für das andere Futter wird dann die Ameise ausgewählt, die die nächstbeste (nächste geringere) Distanz ausweißt.  
 Die Ameisen, die ausgewählt wurden werden nun markiert als Futtersammelnd. Dies ist ein Teil der if-Auswertung damit eine Ameise ihren Zustand wechselt.  
   
@@ -375,7 +375,7 @@ Pseudocode der das zuteilen von Ameise zu Futter vornimmt:
 Das grundlegene Problem beim zuteilen von Ameise zum Futter, das sie sammeln soll ist, folgendes:  
 Wird über die eigene Ameisenmenge iterriert um zu ermittelt welches Futter sich am nächsten bei ihr befindet, kann es auftreten, das ein Futter einer Ameise zugewisen wird obwohl sich eine andere Ameise viel näher am Futter befindet. Die nähere Ameise soll natürlich auch das Futter einsammeln, so müsste für die vorherige Ameise ein neues Ziel ausgewählt werden, usw..  
 Durch das verwenden der [[Breitensuche]] vom Futter aus und abbrechen beim finden der ersten Ameise, die sich nicht im Zustand Futter sammeln ist, kann folgendes Problem auftreten.  
-Es wird eine Ameise gefunden, die eine größere Distanz zu dem Futter hat als eine andere Ameise die eine geringere Distanz zum jeweiligen Futter hat, diese aber schon im Zustand Futter sammeln ist und daher von der [wiki:Antbot/Breitensuche Breitensuche] ignoriert wird. Somit würden mehrere Runden verstreichen bis das Futter eingesammelt wird.  
+Es wird eine Ameise gefunden, die eine größere Distanz zu dem Futter hat als eine andere Ameise die eine geringere Distanz zum jeweiligen Futter hat, diese aber schon im Zustand Futter sammeln ist und daher von der [[Breitensuche]] ignoriert wird. Somit würden mehrere Runden verstreichen bis das Futter eingesammelt wird.  
 Ein weiterer Nachteil der [[Breitensuche]] ist, das sie eine „schlechte“ Laufzeit hat. Zusätzlich durchläuft die [[Breitensuche]], die Karte "ungeiengnet". Da die Karte ein Manhattan Graph ist, besucht die [[Breitensuche]] die Knoten (Kacheln) Rautenförmig, dies entspricht nicht dem Sichtradius einer Ameise. Um dies zu vermeiden müsste aus dem Sichtfeld ein eigener Graph extrahiert werden um auf diesem die [[Breitensuche]] anzuwenden. Das extrahieren und aufbauen dieses Graphen ist zu Laufzeitintensiv und wird daher auch nicht weiter als Lösungsweg verfolgt.  
   
 ### 4.3 Zu Angriffslinie laufen  
@@ -516,7 +516,7 @@ Das Hügel angreifen ist ein wichtiger Teil, der zum Gewinnen des Spieles führt
 Um einen Hügel "anzugreifen" muss sich eine eigene Ameise auf dem gegnerischen Ameisenhügel befinden. Um eine eigene Ameiese auszuwählen, die sich auf den gegnerischen Ameisenhügel bewegen soll werden folgende Schritte durchlaufen.  
   
 Kommt ein gegnerischer Ameisenhügel in das Sichtfeld einer eigenen Ameise wird eine [[Breitensuche]] mit dem gegnerischen Ameisenhügel als Startknoten gestartet. Die [[Breitensuche]] ist auf Pfadkosten von 15 beschränkt, d.h. Es werden nur die Kacheln beachtet, die in kleiner gleich 15 Schritte erreichbar sind. Die [[Breitensuche]] gibt alle eigenen gefundenen Ameisen zurück, die sich auf Kacheln befinden, die mit Pfadkosten 15 erreichbar sind.
-Eine zweite [[Breitensuche]], die ebenfalls den Startpunkt und auf Kacheln mit Pfadkosten von 15 beschränkt ist. Die [wiki:Antbot/Breitensuche Breitensuche] bricht ab wenn eine gegnerische Ameise gefunden wurde und liefert diese zurück. Sollte keine gegnerische Ameise gefunden werden liefert die [[Breitensuche]] nichts zurück.  
+Eine zweite [[Breitensuche]], die ebenfalls den Startpunkt und auf Kacheln mit Pfadkosten von 15 beschränkt ist. Die [[Breitensuche]] bricht ab wenn eine gegnerische Ameise gefunden wurde und liefert diese zurück. Sollte keine gegnerische Ameise gefunden werden liefert die [[Breitensuche]] nichts zurück.  
 Mit Hilfe der [[Manhattan-Distanz]] wird die Distanz von der gefundenen gegnerischer Ameise zum Ameisenhügel und die Distanzvon der eigenen gefundenen Ameise zum gegnerischen Ameisenhügel berechnet. Ist die Distanz der eigenen Ameise zum Ameisenhügel geringer als die Distanz der gegnerischen Ameise zum Ameisenhügel wird die eigene Ameise markiert um damit die Bedingung zum Wechsel in den Zustand "Hügel angreifen" zu setzen. Wird keine gegnerische Ameise gefunden, ist dies wie die Distanz der gegnerischen Ameise zu dem Ameisenhügel gleich Null. Mittels [[Astern]] wird die Route zum gegnerischen Ameisenhügel berechnet. Die gegnerischen Ameisenhügel werden jede Runde übertragen, wenn sie sich im Sichradius befinden, da es auf Merhspielerkarten vorkommen kann, dass ein Gegner den Ameisenhügel zerstört und dies der eigene Bot sonst nicht mitbekommen würde.  
 Deshalb wird dieser Algorithmus jedesmal ausgeführt, sollte sich ein gegnerischer Ameisenhügel im Sichtfeld einer eigenen Ameise befinden.  
   
@@ -635,7 +635,7 @@ Der Visualizer ist nützlich um die Algorithmen graphisch darzustellen und hilft
   
 Grün: Weg zum Futter, Weiß: Erkundungsweg, Cyan: Angriffslinie  
   
-[[AI challenge Github Link](https://github.com/j-h-a/aichallenge)  
+[AI challenge Github Link](https://github.com/j-h-a/aichallenge)  
   
 ### 5.2 Eigener Karteneditor  
   

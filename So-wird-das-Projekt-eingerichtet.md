@@ -25,22 +25,22 @@ Das Projekt ist unter http://robosrv.in.htwg-konstanz.de/svn/mobrob/projects/ant
 Wichtige Daten und Verzeichnisse:  
   
 * AntBotsProject  
-  ** src
-    *** com/aicontest/java_package (Die Java Dateien der Spielschnittstelle)
-    *** de/htwg_konstanz/antbots (Ordner für unseren Code)
-    *** de/htwg_konstanz/antbots/bots (Unsre entwickelten Bots)
-    *** de/htwg_konstanz/antbots/visualizer (Unser eigener Visualizer)
-  ** bots
-  ** aichallenge_tools
-    *** ants (Enthält etwa das gleiche wie das Tools Paket von der Aichallenge Seite)
-      **** maps
-      **** visualizer
-        ***** build.xml (Zum bauen des Visualizers)
-        ***** build/deploy/visualizer.jar (Gebauter Visualizer)
-      **** game.py (Zum starten eines Spieles)
-  * build.xml (Hiermit werden die Bots in jar Dateien gepackt und in den bots Ordner gespeichert)
-  * bot1_live.cmd (Hiermit kann ein Spiel gestartet werden)
-
+  ** src  
+    *** com/aicontest/java_package (Die Java Dateien der Spielschnittstelle)  
+    *** de/htwg_konstanz/antbots (Ordner für unseren Code)  
+    *** de/htwg_konstanz/antbots/bots (Unsre entwickelten Bots)  
+    *** de/htwg_konstanz/antbots/visualizer (Unser eigener Visualizer)  
+  ** bots  
+  ** aichallenge_tools  
+    *** ants (Enthält etwa das gleiche wie das Tools Paket von der Aichallenge Seite)  
+      **** maps  
+      **** visualizer  
+        ***** build.xml (Zum bauen des Visualizers)  
+        ***** build/deploy/visualizer.jar (Gebauter Visualizer)  
+      **** game.py (Zum starten eines Spieles)  
+  * build.xml (Hiermit werden die Bots in jar Dateien gepackt und in den bots Ordner gespeichert)  
+  * bot1_live.cmd (Hiermit kann ein Spiel gestartet werden)  
+  
 ## build.xml
 Die build.xml erstellt alle selbst programmierten Bots. Soll ein neuer Bot kompiliert werden passen Sie das folgende Codstück an und fügen es in die build.xml ein.  
   

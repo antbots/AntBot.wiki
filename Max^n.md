@@ -33,7 +33,7 @@ wobei ![x größer null](https://github.com/antbots/AntBot/blob/master/pics/xgro
   
 Im folgenden die Berechnung von zwei der Strategien (Es werden immer noch die directionPoints aus dem [[AlphaBeta]] Algorithmus verwendet):  
   
-'''Aggressiv''':  
+**Aggressiv**:  
   
 Für Spieler i wird der Bewertungswert bestimmt, indem die Summe der toten Ameisen der anderen Spieler, die Spieler i getötet hat, berechnet wird. Anschließend wird das Ergebnis mit den directionPoints addiert. Desto höher die Zahl der getöteten Ameisen, umso höher ist also der Bewertungswert.  
 Die Berechnung führt dazu das die Ameisen des Spielers i es als gut betrachtet Ameisen zu töten. Ohne Rücksicht auf eigene Verluste.  
@@ -43,7 +43,7 @@ Die Berechnung führt dazu das die Ameisen des Spielers i es als gut betrachtet 
 wobei x die Anzahl der getöten Ameisen und z die directionPoints ist.  
   
   
-'''Neutral''':  
+**Neutral**:  
   
 Für Spieler i wird der Bewertungswert bestimmt, indem die Summe der toten Ameisen der anderen Spieler, die Spieler i getötet hat, berechnet wird. Dieser Wert wird mit den eignen toten Ameisen subtrahiert. Anschließend wird das Ergebnis mit den directionPoints addiert. Desto höher die Zahl der eigenen toten Ameisen, umso geringer wird der Bewertungswert. Ist die Zahl kleiner als 0 wird sie auf 0 gesetzt.  
 Die Berechnung führt dazu das die Ameisen des Spielers i es als gut betrachtet Ameisen zu töten. Jedoch wird Rücksicht auf eigene Verluste genommen.  
@@ -75,7 +75,7 @@ Spieler i interessiert nur sein eigener Gewinn (Inividualismus).
   
 ![Matrix neutral](https://github.com/antbots/AntBot/blob/master/pics/matrix_neutral.png)  
   
-'''Paranoid''':  
+**Paranoid**:  
   
 Spieler i (i!=1) möchte den Gewinn von Spieler 1 minimieren.  
   
@@ -120,7 +120,6 @@ Dieses Laufzeitproblem war der Grund, wieso wir auf den [[AlphaBeta]] Algorithmu
 ## 3. Pseudo-Code
   
   
-
     max^n(Node, Player, Bound){
 
         if( Node is terminal ){

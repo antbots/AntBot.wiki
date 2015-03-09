@@ -14,7 +14,7 @@ Das Prinzip des Algorithmus ist der gleiche wie beim Min-Max Algorithmus. Der Un
 ![Maxn](https://github.com/antbots/AntBot/blob/master/pics/maxn.png)  
 
 Ausgewerterter max^n^ Suchbaum ohne Kürzung.  
-Der beste Zug für Spieler eins ist der rechte Ast bei der Wurzel. ([[https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf|Quelle]]: Seite 100)  
+Der beste Zug für Spieler eins ist der rechte Ast bei der Wurzel. ([Quelle](https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf): Seite 100) 
 
 ### 2.1 Generierung möglicher Züge  
 siehe [[AlphaBeta]].
@@ -95,7 +95,7 @@ Bei den gleichen Situation, bei dem beim AlphaBeta Algorithmus der Beta- bzw. Al
   
 ![Maxn cut](https://github.com/antbots/AntBot/blob/master/pics/maxn_cut.png)  
 
-max^n^ Suchbaum mit Kürzung. Der beste Zug für Spieler eins ist der linke Ast bei der Wurzel. ([[https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf|Quelle]]: Seite 102)  
+max^n^ Suchbaum mit Kürzung. Der beste Zug für Spieler eins ist der linke Ast bei der Wurzel. ([Quelle](https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf): Seite 102)  
   
 Die Kürzungtechniken des max^n^-Suchbaums, wie zum Beispiel des Shallow Prunning, sind nicht optimal und sind gegenüber der AlphaBeta Kürzung, des zwei-Spieler-Algorithmus Min-Max, schlechter. Daher ist das Finden einer besseren Kürzungstechnik für den Mehrspieler-Algorithmus immer noch Teil der Forschung.  
   
@@ -141,4 +141,4 @@ Dieses Laufzeitproblem war der Grund, wieso wir auf den [[AlphaBeta]] Algorithmu
         return Best;
     }
   
-([[https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf|Quelle]]: Seite 103)
+([Quelle](https://www.clear.rice.edu/comp405/s14/lectures/gametheory/Korf_Multi-player-Alpha-beta-Pruning.pdf): Seite 103)

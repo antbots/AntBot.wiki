@@ -1,6 +1,6 @@
 # Manhatten-Distanz  
 
-Die Manhatten-Distnaz (Manhatten-Metrik) ist eine Metrik die die Distanz zwischen zwei Punkten definiert. Die definition lautet wie folgt: Distanz zwischen zwei Punkten ist die Summe der absoluten Differenzen ihrer Einzelkoordinaten.  
+Die Manhatten-Distanz (Manhatten-Metrik) ist eine Metrik, die die Distanz zwischen zwei Punkten definiert. Die Definition lautet wie folgt: Distanz zwischen zwei Punkten ist die Summe der absoluten Differenzen ihrer Einzelkoordinaten.  
 Ein Punkt besitzt eine X- und eine Y- Koordinate was jeweils als Einzelkoordinate bezeichnet wird. Mit absoluten Differenz ist der Betrag der Differenz gemeint.  
 
 a(x,y) bedeutet Punkt a hat eine X-Kooridnate und eine Y-Koordinate.  
